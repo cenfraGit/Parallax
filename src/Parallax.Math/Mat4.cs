@@ -50,6 +50,26 @@ public unsafe struct Mat4
         return new Vec4(x, y, z, w);
     }
 
+    public static Mat4 operator *(Mat4 a, Mat4 b)
+    {
+        Vec4 b0 = b[0];
+        Vec4 b1 = b[1];
+        Vec4 b2 = b[2];
+        Vec4 b3 = b[3];
+
+        Vec4 ab0 = a * b0;
+        Vec4 ab1 = a * b1;
+        Vec4 ab2 = a * b2;
+        Vec4 ab3 = a * b3;
+
+        Mat4 m = new();
+        m[0] = ab0;
+        m[1] = ab1;
+        m[2] = ab2;
+        m[3] = ab3;
+        return m;
+    }
+
     // --------------------------------------------------------------------------------
     // methods
     // --------------------------------------------------------------------------------
