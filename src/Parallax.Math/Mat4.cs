@@ -72,4 +72,37 @@ public unsafe struct Mat4
         m[3, 3] = 1;
         return m;
     }
+
+    // uses rads
+    public static Mat4 RotationX(float a)
+    {
+        var m = Mat4.Identity();
+        m[1, 1] = MathF.Cos(a);
+        m[1, 2] = -MathF.Sin(a);
+        m[2, 1] = MathF.Sin(a);
+        m[2, 2] = MathF.Cos(a);
+        return m;
+    }
+
+    // uses rads
+    public static Mat4 RotationY(float a)
+    {
+        var m = Mat4.Identity();
+        m[0, 0] = MathF.Cos(a);
+        m[0, 2] = MathF.Sin(a);
+        m[2, 0] = -MathF.Sin(a);
+        m[2, 2] = MathF.Cos(a);
+        return m;
+    }
+
+    // uses rads
+    public static Mat4 RotationZ(float a)
+    {
+        var m = Mat4.Identity();
+        m[0, 0] = MathF.Cos(a);
+        m[0, 1] = -MathF.Sin(a);
+        m[1, 0] = MathF.Sin(a);
+        m[1, 1] = MathF.Cos(a);
+        return m;
+    }
 }
