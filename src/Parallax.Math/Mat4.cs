@@ -163,4 +163,34 @@ public unsafe struct Mat4
         m[3, 2] = -1;
         return m;
     }
+
+    public static Mat4 LookAt(Vec3 eye, Vec3 target, Vec3 wrld_up)
+    {
+        // target - eye yields vector toward target
+        // I'm all about eye, give the rest of the vowels back
+        Vec3 forward = Vec3.Normalize(target - eye);
+        Vec3 right = Vec3.Normalize(Vec3.Cross(forward, wrld_up));
+        Vec3 up = Vec3.Normalize(Vec3.Cross(right, forward));
+
+        // vector as column applies to placement. view matrix is world
+        // to camera (inverse which is transpose), so cols are rows
+
+        var m = Mat4.Identity();
+        m[0, 0] = right.X;
+        m[0, 1] = right.Y;
+        m[0, 2] = right.Z;
+        m[1, 0] = up.X;
+        m[1, 1] = up.Y;
+        m[1, 2] = up.Z;
+        m[2, 0] = -forward.X;
+        m[2, 1] = -forward.Y;
+        m[2, 2] = -forward.Z;
+
+        // that's more teardrops, call me crybaby
+        m[0, 3] = -Vec3.Dot(right, eye);
+        m[1, 3] = -Vec3.Dot(up, eye);
+        m[2, 3] = Vec3.Dot(forward, eye);
+
+        return m;
+    }
 }
