@@ -15,24 +15,30 @@ internal unsafe class Program
     static string vsource =
 """
 #version 330 core
-layout (location = 0) in vec2 aPos;
+layout (location = 0) in vec3 aPos;
+layout (location = 1) in vec3 aCol;
 
 uniform mat4 uProjection;
 uniform mat4 uModel;
 
+out vec3 color;
+
 void main()
 {
-    gl_Position = uProjection * uModel * vec4(aPos.x, aPos.y, 0.0, 1.0);
+    color = aCol;
+    gl_Position = uProjection * uModel * vec4(aPos, 1.0);
 }
 """;
 
 static string fsource =
 """
 #version 330 core
+in vec3 color;
 out vec4 FragColor;
 void main()
 {
-    FragColor = vec4(0.4f, 0.2f, 0.1f, 1.0f);
+    // FragColor = vec4(0.7f, 0.7f, 0.7f, 1.0f);
+    FragColor = vec4(color, 1.0f);
 }
 """;
 
@@ -69,7 +75,52 @@ void main()
         gl.ClearColor(0.0f, 0.0f, 0.2f, 1f);
 
         // setup
-        float[] vertices = {-0.5f, -0.5f, 0.5f, -0.5f, 0.0f, 0.5f};
+        // float[] vertices = {-0.5f, -0.5f, 0.5f, -0.5f, 0.0f, 0.5f};
+
+        float[] vertices =
+        {
+                -0.5f, -0.5f,  0.5f,  1f, 0f, 0f,
+                0.5f, -0.5f,  0.5f,  1f, 0f, 0f,
+                0.5f,  0.5f,  0.5f,  1f, 0f, 0f,
+                0.5f,  0.5f,  0.5f,  1f, 0f, 0f,
+                -0.5f,  0.5f,  0.5f,  1f, 0f, 0f,
+                -0.5f, -0.5f,  0.5f,  1f, 0f, 0f,
+
+                0.5f, -0.5f, -0.5f,  0f, 1f, 0f,
+                -0.5f, -0.5f, -0.5f,  0f, 1f, 0f,
+                -0.5f,  0.5f, -0.5f,  0f, 1f, 0f,
+                -0.5f,  0.5f, -0.5f,  0f, 1f, 0f,
+                0.5f,  0.5f, -0.5f,  0f, 1f, 0f,
+                0.5f, -0.5f, -0.5f,  0f, 1f, 0f,
+
+                0.5f, -0.5f,  0.5f,  0f, 0f, 1f,
+                0.5f, -0.5f, -0.5f,  0f, 0f, 1f,
+                0.5f,  0.5f, -0.5f,  0f, 0f, 1f,
+                0.5f,  0.5f, -0.5f,  0f, 0f, 1f,
+                0.5f,  0.5f,  0.5f,  0f, 0f, 1f,
+                0.5f, -0.5f,  0.5f,  0f, 0f, 1f,
+
+                -0.5f, -0.5f, -0.5f,  1f, 1f, 0f,
+                -0.5f, -0.5f,  0.5f,  1f, 1f, 0f,
+                -0.5f,  0.5f,  0.5f,  1f, 1f, 0f,
+                -0.5f,  0.5f,  0.5f,  1f, 1f, 0f,
+                -0.5f,  0.5f, -0.5f,  1f, 1f, 0f,
+                -0.5f, -0.5f, -0.5f,  1f, 1f, 0f,
+
+                -0.5f,  0.5f,  0.5f,  0f, 1f, 1f,
+                0.5f,  0.5f,  0.5f,  0f, 1f, 1f,
+                0.5f,  0.5f, -0.5f,  0f, 1f, 1f,
+                0.5f,  0.5f, -0.5f,  0f, 1f, 1f,
+                -0.5f,  0.5f, -0.5f,  0f, 1f, 1f,
+                -0.5f,  0.5f,  0.5f,  0f, 1f, 1f,
+
+                -0.5f, -0.5f, -0.5f,  1f, 0f, 1f,
+                0.5f, -0.5f, -0.5f,  1f, 0f, 1f,
+                0.5f, -0.5f,  0.5f,  1f, 0f, 1f,
+                0.5f, -0.5f,  0.5f,  1f, 0f, 1f,
+                -0.5f, -0.5f,  0.5f,  1f, 0f, 1f,
+                -0.5f, -0.5f, -0.5f,  1f, 0f, 1f,
+        };
 
         uint vao;
         gl.GenVertexArrays(1, out vao);
@@ -80,8 +131,12 @@ void main()
         gl.BindBuffer(BufferTargetARB.ArrayBuffer, vbo);
         gl.BufferData(BufferTargetARB.ArrayBuffer, (uint)(sizeof(float) * vertices.Length), vertices, BufferUsageARB.StaticDraw);
 
-        gl.VertexAttribPointer(0, 2, GLEnum.Float, false, 2 * sizeof(float), (void*)0);
+        // gl.VertexAttribPointer(0, 2, GLEnum.Float, false, 2 * sizeof(float), (void*)0);
+        uint stride = 6 * sizeof(float);
+        gl.VertexAttribPointer(0, 3, GLEnum.Float, false, stride, (void*)0);
+        gl.VertexAttribPointer(1, 3, GLEnum.Float, false, stride, (void*)(3 * sizeof(float)));
         gl.EnableVertexAttribArray(0);
+        gl.EnableVertexAttribArray(1);
 
         uint vertexShader = gl.CreateShader(ShaderType.VertexShader);
         gl.ShaderSource(vertexShader, vsource);
@@ -103,6 +158,8 @@ void main()
         int projectionLoc = gl.GetUniformLocation(program, "uProjection");
         int modelLoc = gl.GetUniformLocation(program, "uModel");
 
+        gl.LineWidth(5);
+
         // loop
         while (!glfw.WindowShouldClose(window))
         {
@@ -116,14 +173,13 @@ void main()
             Mat4 projection = Mat4.Perspective(MathF.PI / 3.0f, 800.0f / 600.0f, 0.1f, 100.0f);
             Mat4 model = Mat4.Translation(0, 0, -3) * Mat4.RotationY(t);
 
-            // Mat4 projection = Mat4.Identity();
-            // Mat4 model = Mat4.RotationZ(t);
-
             gl.UniformMatrix4(projectionLoc, 1, false, projection.M);
             gl.UniformMatrix4(modelLoc, 1, false, model.M);
 
             gl.BindVertexArray(vao);
-            gl.DrawArrays(GLEnum.Triangles, 0, 3);
+            gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Line);
+            gl.Enable(EnableCap.CullFace);
+            gl.DrawArrays(GLEnum.Triangles, 0, (uint)vertices.Length);
 
             glfw.SwapBuffers(window);
         }
