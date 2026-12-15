@@ -52,4 +52,14 @@ public unsafe struct Mat4
         m[3, 3] = 1;
         return m;
     }
+
+    public static Mat4 Translation(float tx, float ty, float tz)
+    {
+        var m = Mat4.Identity();
+        m[0, 3] = tx;
+        m[1, 3] = ty;
+        m[2, 3] = tz;
+        m[3, 3] = 1;
+        return m;
+    }
 }
