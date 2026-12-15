@@ -16,9 +16,13 @@ internal unsafe class Program
 """
 #version 330 core
 layout (location = 0) in vec2 aPos;
+
+uniform mat4 uProjection;
+uniform mat4 uModel;
+
 void main()
 {
-    gl_Position = vec4(aPos.x, aPos.y, 0.0, 1.0);
+    gl_Position = uProjection * uModel * vec4(aPos.x, aPos.y, 0.0, 1.0);
 }
 """;
 
@@ -28,7 +32,7 @@ static string fsource =
 out vec4 FragColor;
 void main()
 {
-    FragColor = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+    FragColor = vec4(0.4f, 0.2f, 0.1f, 1.0f);
 }
 """;
 
@@ -95,6 +99,10 @@ void main()
         gl.DeleteShader(vertexShader);
         gl.DeleteShader(fragmentShader);
 
+        // load uniforms
+        int projectionLoc = gl.GetUniformLocation(program, "uProjection");
+        int modelLoc = gl.GetUniformLocation(program, "uModel");
+
         // loop
         while (!glfw.WindowShouldClose(window))
         {
@@ -103,6 +111,17 @@ void main()
             gl.Clear(ClearBufferMask.ColorBufferBit);
 
             gl.UseProgram(program);
+
+            float t = (float)glfw.GetTime();
+            Mat4 projection = Mat4.Perspective(MathF.PI / 3.0f, 800.0f / 600.0f, 0.1f, 100.0f);
+            Mat4 model = Mat4.Translation(0, 0, -3) * Mat4.RotationY(t);
+
+            // Mat4 projection = Mat4.Identity();
+            // Mat4 model = Mat4.RotationZ(t);
+
+            gl.UniformMatrix4(projectionLoc, 1, false, projection.M);
+            gl.UniformMatrix4(modelLoc, 1, false, model.M);
+
             gl.BindVertexArray(vao);
             gl.DrawArrays(GLEnum.Triangles, 0, 3);
 
