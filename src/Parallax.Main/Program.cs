@@ -170,6 +170,9 @@ void main()
         float speed = 1.0f;
         float sensitivity = 0.1f;
 
+        glfw.SetInputMode(window, CursorStateAttribute.Cursor, CursorModeValue.CursorDisabled);
+        glfw.GetCursorPos(window, out double lastX, out double lastY);
+
         // loop
         while (!glfw.WindowShouldClose(window))
         {
@@ -178,6 +181,16 @@ void main()
             double now = glfw.GetTime();
             float dt = (float)(now - lastTime);
             lastTime = now;
+
+            glfw.GetCursorPos(window, out double mx, out double my);
+            float dx = (float)(mx - lastX);
+            float dy = (float)(my - lastY);
+            lastX = mx;
+            lastY = my;
+
+            camYaw -= dx * sensitivity;
+            camPitch -= dy * sensitivity;
+            camPitch = Math.Clamp(camPitch, -89.0f, 89.0f);
 
             gl.Clear(ClearBufferMask.ColorBufferBit);
 
@@ -287,7 +300,7 @@ void main()
                 camPosition += right * step;
             if (glfw.GetKey(window, Keys.Space) == (int)InputAction.Press)
                 camPosition += worldUp * step;
-            if (glfw.GetKey(window, Keys.ControlLeft) == (int)InputAction.Press)
+            if (glfw.GetKey(window, Keys.ShiftLeft) == (int)InputAction.Press)
                 camPosition -= worldUp * step;
             if (glfw.GetKey(window, Keys.Escape) == (int)InputAction.Press)
                 glfw.SetWindowShouldClose(window, true);
