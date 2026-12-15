@@ -13,4 +13,8 @@
     <PackageReference Include="Silk.NET.OpenGL" Version="2.23.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Parallax.Math\Parallax.Math.csproj" />
+  </ItemGroup>
+
 </Project>

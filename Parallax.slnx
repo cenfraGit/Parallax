@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Parallax.Main/Parallax.Main.csproj" />
+    <Project Path="src/Parallax.Math/Parallax.Math.csproj" />
   </Folder>
 </Solution>
