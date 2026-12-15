@@ -12,6 +12,26 @@ internal unsafe class Program
     Glfw glfw;
     GL gl;
 
+    static string vsource =
+"""
+#version 330 core
+layout (location = 0) in vec2 aPos;
+void main()
+{
+    gl_Position = vec4(aPos.x, aPos.y, 0.0, 1.0);
+}
+""";
+
+static string fsource =
+"""
+#version 330 core
+out vec4 FragColor;
+void main()
+{
+    FragColor = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+}
+""";
+
     public static void Main()
     {
         var program = new Program();
@@ -44,12 +64,48 @@ internal unsafe class Program
 
         gl.ClearColor(0.0f, 0.0f, 0.2f, 1f);
 
+        // setup
+        float[] vertices = {-0.5f, -0.5f, 0.5f, -0.5f, 0.0f, 0.5f};
+
+        uint vao;
+        gl.GenVertexArrays(1, out vao);
+        gl.BindVertexArray(vao);
+
+        uint vbo;
+        gl.GenBuffers(1, out vbo);
+        gl.BindBuffer(BufferTargetARB.ArrayBuffer, vbo);
+        gl.BufferData(BufferTargetARB.ArrayBuffer, (uint)(sizeof(float) * vertices.Length), vertices, BufferUsageARB.StaticDraw);
+
+        gl.VertexAttribPointer(0, 2, GLEnum.Float, false, 2 * sizeof(float), (void*)0);
+        gl.EnableVertexAttribArray(0);
+
+        uint vertexShader = gl.CreateShader(ShaderType.VertexShader);
+        gl.ShaderSource(vertexShader, vsource);
+        gl.CompileShader(vertexShader);
+
+        uint fragmentShader = gl.CreateShader(ShaderType.FragmentShader);
+        gl.ShaderSource(fragmentShader, fsource);
+        gl.CompileShader(fragmentShader);
+
+        uint program = gl.CreateProgram();
+        gl.AttachShader(program, vertexShader);
+        gl.AttachShader(program, fragmentShader);
+        gl.LinkProgram(program);
+
+        gl.DeleteShader(vertexShader);
+        gl.DeleteShader(fragmentShader);
+
         // loop
         while (!glfw.WindowShouldClose(window))
         {
             glfw.PollEvents();
 
             gl.Clear(ClearBufferMask.ColorBufferBit);
+
+            gl.UseProgram(program);
+            gl.BindVertexArray(vao);
+            gl.DrawArrays(GLEnum.Triangles, 0, 3);
+
             glfw.SwapBuffers(window);
         }
 
