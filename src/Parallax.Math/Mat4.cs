@@ -15,10 +15,6 @@ public unsafe struct Mat4
 
     public Mat4()
     {
-        for (int i = 0; i < 16; i++)
-        {
-            M[i] = i+1;
-        }
     }
 
     // 0-based rows/cols
@@ -41,5 +37,19 @@ public unsafe struct Mat4
                 Console.Write($"{this[row, col]} ");
             Console.WriteLine("]");
         }
+    }
+
+    // --------------------------------------------------------------------------------
+    // static matrices
+    // --------------------------------------------------------------------------------
+
+    public static Mat4 Identity()
+    {
+        var m = new Mat4();
+        m[0, 0] = 1;
+        m[1, 1] = 1;
+        m[2, 2] = 1;
+        m[3, 3] = 1;
+        return m;
     }
 }
