@@ -166,10 +166,18 @@ void main()
 
         gl.LineWidth(5);
 
+        double lastTime = glfw.GetTime();
+        float speed = 1.0f;
+        float sensitivity = 0.1f;
+
         // loop
         while (!glfw.WindowShouldClose(window))
         {
             glfw.PollEvents();
+
+            double now = glfw.GetTime();
+            float dt = (float)(now - lastTime);
+            lastTime = now;
 
             gl.Clear(ClearBufferMask.ColorBufferBit);
 
@@ -179,8 +187,6 @@ void main()
             Mat4 projection = Mat4.Perspective(MathF.PI / 3.0f, 800.0f / 600.0f, 0.1f, 100.0f);
             Mat4 model = Mat4.Translation(0, 0, -3) * Mat4.RotationY(t);
 
-            gl.UniformMatrix4(projectionLoc, 1, false, projection.M);
-            gl.UniformMatrix4(modelLoc, 1, false, model.M);
 
             // need to get the cam forward vector from yaw and pitch
 
@@ -265,8 +271,32 @@ void main()
             // regardless of camPosition, then
             // target = camPosition + forward yields target
 
+            Vec3 worldUp = new Vec3(0f, 1f, 0f);
+            Vec3 right = Vec3.Normalize(Vec3.Cross(camForward, worldUp));
+
+            // first update cam stuff, then build view matrix
+
+            float step = speed * dt;
+            if (glfw.GetKey(window, Keys.W) == (int)InputAction.Press)
+                camPosition += camForward * step;
+            if (glfw.GetKey(window, Keys.S) == (int)InputAction.Press)
+                camPosition -= camForward * step;
+            if (glfw.GetKey(window, Keys.A) == (int)InputAction.Press)
+                camPosition -= right * step;
+            if (glfw.GetKey(window, Keys.D) == (int)InputAction.Press)
+                camPosition += right * step;
+            if (glfw.GetKey(window, Keys.Space) == (int)InputAction.Press)
+                camPosition += worldUp * step;
+            if (glfw.GetKey(window, Keys.ControlLeft) == (int)InputAction.Press)
+                camPosition -= worldUp * step;
+            if (glfw.GetKey(window, Keys.Escape) == (int)InputAction.Press)
+                glfw.SetWindowShouldClose(window, true);
+
             Mat4 view = Mat4.LookAt(camPosition, camPosition + camForward, new Vec3(0f, 1f, 0f));
+
+            gl.UniformMatrix4(projectionLoc, 1, false, projection.M);
             gl.UniformMatrix4(viewLoc, 1, false, view.M);
+            gl.UniformMatrix4(modelLoc, 1, false, model.M);
 
             gl.BindVertexArray(vao);
             gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Line);
