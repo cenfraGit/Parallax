@@ -1,4 +1,4 @@
-﻿//
+﻿// column-major representation of matrix
 
 using System;
 using System.IO;
@@ -9,6 +9,10 @@ public unsafe struct Mat4
 {
     public fixed float M[16];
 
+    // --------------------------------------------------------------------------------
+    // constructor & indexer
+    // --------------------------------------------------------------------------------
+
     public Mat4()
     {
         for (int i = 0; i < 16; i++)
@@ -17,25 +21,24 @@ public unsafe struct Mat4
         }
     }
 
+    // 0-based rows/cols
+    public float this[int row, int col]
+    {
+        get => M[4 * col + row];
+        set => M[4 * col + row] = value;
+    }
+
+    // --------------------------------------------------------------------------------
+    // methods
+    // --------------------------------------------------------------------------------
+
     public void Print()
     {
-        // for (int i = 0; i < 16; i++)
-        // {
-        //     Console.Write($"{M[i]} ");
-        // }
-        // Console.WriteLine("");
-
-        // for each row
-        for (int i = 0; i < 4; i++)
+        for (int row = 0; row < 4; row++)
         {
             Console.Write("[ ");
-            // for each col
-            for (int j = 0; j < 4; j++)
-            {
-                // Console.Write($"{M[(4*i)+j]} ");
-                Console.Write($"{M[(4*j)+i]} ");
-            }
-
+            for (int col = 0; col < 4; col++)
+                Console.Write($"{this[row, col]} ");
             Console.WriteLine("]");
         }
     }
