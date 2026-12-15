@@ -105,4 +105,16 @@ public unsafe struct Mat4
         m[1, 1] = MathF.Cos(a);
         return m;
     }
+
+    public static Mat4 Perspective(float fov, float aspect, float near, float far)
+    {
+        var m = new Mat4();
+        float f = 1 / MathF.Tan(fov / 2);
+        m[0, 0] = f / aspect;
+        m[1, 1] = f;
+        m[2, 2] = (far + near) / (near - far);
+        m[2, 3] = (2 * far * near) / (near - far);
+        m[3, 2] = -1;
+        return m;
+    }
 }
