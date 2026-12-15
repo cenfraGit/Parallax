@@ -24,6 +24,19 @@ public unsafe struct Mat4
         set => M[4 * col + row] = value;
     }
 
+    // returns column vector at index
+    public Vec4 this[int idx]
+    {
+        get => new Vec4(this[0, idx], this[1, idx], this[2, idx], this[3, idx]);
+        set
+        {
+            this[0, idx] = value.X;
+            this[1, idx] = value.Y;
+            this[2, idx] = value.Z;
+            this[3, idx] = value.W;
+        }
+    }
+
     // --------------------------------------------------------------------------------
     // overloaded operators
     // --------------------------------------------------------------------------------
