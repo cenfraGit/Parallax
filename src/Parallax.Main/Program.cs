@@ -7,10 +7,20 @@ using Silk.NET.OpenGL;
 
 namespace Parallax;
 
+internal static class Setup
+{
+    public static void Main()
+    {
+        var program = new Program();
+        program.Run();
+    }
+}
+
 internal unsafe class Program
 {
     Glfw glfw;
     GL gl;
+    WindowHandle* window;
 
     uint screenWidth;
     uint screenHeight;
@@ -22,13 +32,11 @@ internal unsafe class Program
     float camYaw = 0.0f;
     float camPitch = 0.0f;
 
-    public static void Main()
-    {
-        var program = new Program();
-        program.Run();
-    }
+    // --------------------------------------------------------------------------------
+    // constructor
+    // --------------------------------------------------------------------------------
 
-    public void Run()
+    public Program()
     {
         glfw = Glfw.GetApi();
         glfw.Init();
@@ -37,12 +45,12 @@ internal unsafe class Program
         glfw.WindowHint(WindowHintInt.ContextVersionMajor, 3);
         glfw.WindowHint(WindowHintInt.ContextVersionMinor, 3);
         glfw.WindowHint(WindowHintOpenGlProfile.OpenGlProfile, OpenGlProfile.Core);
+        glfw.WindowHint(WindowHintBool.Visible, false);
 
-        WindowHandle* window = glfw.CreateWindow(800, 600, "Parallax", null, null);
+        window = glfw.CreateWindow(800, 600, "Parallax", null, null);
         glfw.MakeContextCurrent(window);
         glfw.SwapInterval(1);
 
-        // load opengl function pointers
         gl = GL.GetApi(glfw.GetProcAddress);
 
         // callbacks
@@ -58,6 +66,15 @@ internal unsafe class Program
         // set initial viewport
         glfw.GetFramebufferSize(window, out int width, out int height);
         OnFramebufferSize(null, width, height);
+    }
+
+    // --------------------------------------------------------------------------------
+    // run
+    // --------------------------------------------------------------------------------
+
+    public void Run()
+    {
+        glfw.ShowWindow(window);
 
         gl.ClearColor(0.0f, 0.0f, 0.2f, 1f);
 
@@ -358,6 +375,10 @@ internal unsafe class Program
         glfw.Terminate();
         glfw.Dispose();
     }
+
+    // --------------------------------------------------------------------------------
+    // callbacks
+    // --------------------------------------------------------------------------------
 
     private void OnFramebufferSize(WindowHandle* window, int width, int height)
     {
