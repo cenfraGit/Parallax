@@ -12,6 +12,12 @@ internal unsafe class Program
     Glfw glfw;
     GL gl;
 
+    uint screenWidth;
+    uint screenHeight;
+
+    double lastX = 0.0f;
+    double lastY = 0.0f;
+
     Vec3 camPosition = new Vec3(0f, 0f, 0f);
     float camYaw = 0.0f;
     float camPitch = 0.0f;
@@ -72,6 +78,13 @@ void main()
 
         // callbacks
         glfw.SetFramebufferSizeCallback(window, OnFramebufferSize);
+        glfw.SetKeyCallback(window, (window, key, scancode, action, mods) =>
+        {
+            if (key == Keys.Escape && action == InputAction.Press)
+            {
+                ToggleMouseCapture(window);
+            }
+        });
 
         // set initial viewport
         glfw.GetFramebufferSize(window, out int width, out int height);
@@ -165,13 +178,11 @@ void main()
         int modelLoc = gl.GetUniformLocation(program, "uModel");
 
         gl.LineWidth(5);
+        gl.PointSize(5);
 
         double lastTime = glfw.GetTime();
         float speed = 1.0f;
         float sensitivity = 0.1f;
-
-        glfw.SetInputMode(window, CursorStateAttribute.Cursor, CursorModeValue.CursorDisabled);
-        glfw.GetCursorPos(window, out double lastX, out double lastY);
 
         // loop
         while (!glfw.WindowShouldClose(window))
@@ -182,23 +193,26 @@ void main()
             float dt = (float)(now - lastTime);
             lastTime = now;
 
-            glfw.GetCursorPos(window, out double mx, out double my);
-            float dx = (float)(mx - lastX);
-            float dy = (float)(my - lastY);
-            lastX = mx;
-            lastY = my;
-
-            camYaw -= dx * sensitivity;
-            camPitch -= dy * sensitivity;
-            camPitch = Math.Clamp(camPitch, -89.0f, 89.0f);
+            if (holdingMouse)
+            {
+                glfw.GetCursorPos(window, out double mx, out double my);
+                float dx = (float)(mx - lastX);
+                float dy = (float)(my - lastY);
+                lastX = mx;
+                lastY = my;
+                camYaw -= dx * sensitivity;
+                camPitch -= dy * sensitivity;
+                camPitch = Math.Clamp(camPitch, -89.0f, 89.0f);
+            }
 
             gl.Clear(ClearBufferMask.ColorBufferBit);
 
             gl.UseProgram(program);
 
             float t = (float)glfw.GetTime();
-            Mat4 projection = Mat4.Perspective(MathF.PI / 3.0f, 800.0f / 600.0f, 0.1f, 100.0f);
-            Mat4 model = Mat4.Translation(0, 0, -3) * Mat4.RotationY(t);
+            Mat4 projection = Mat4.Perspective(MathF.PI / 2.0f, screenWidth / (float)screenHeight, 0.1f, 100.0f);
+            // Mat4 model = Mat4.Translation(0, 0, -3) * Mat4.RotationY(t);
+            Mat4 model = Mat4.Translation(0, 0, -3);
 
 
             // need to get the cam forward vector from yaw and pitch
@@ -302,8 +316,6 @@ void main()
                 camPosition += worldUp * step;
             if (glfw.GetKey(window, Keys.ShiftLeft) == (int)InputAction.Press)
                 camPosition -= worldUp * step;
-            if (glfw.GetKey(window, Keys.Escape) == (int)InputAction.Press)
-                glfw.SetWindowShouldClose(window, true);
 
             Mat4 view = Mat4.LookAt(camPosition, camPosition + camForward, new Vec3(0f, 1f, 0f));
 
@@ -327,6 +339,24 @@ void main()
 
     private void OnFramebufferSize(WindowHandle* window, int width, int height)
     {
+        screenWidth = (uint)width;
+        screenHeight = (uint)height;
         gl.Viewport(0, 0, (uint)width, (uint)height);
+    }
+
+    bool holdingMouse = false;
+    private void ToggleMouseCapture(WindowHandle* window)
+    {
+        if (!holdingMouse)
+        {
+            glfw.GetCursorPos(window, out lastX, out lastY);
+            glfw.SetInputMode(window, CursorStateAttribute.Cursor, CursorModeValue.CursorDisabled);
+            holdingMouse = true;
+        }
+        else
+        {
+            glfw.SetInputMode(window, CursorStateAttribute.Cursor, CursorModeValue.CursorNormal);
+            holdingMouse = false;
+        }
     }
 }
