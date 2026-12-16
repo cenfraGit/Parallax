@@ -229,7 +229,7 @@ void main()
         gl.PointSize(5);
 
         double lastTime = glfw.GetTime();
-        float speed = 1.0f;
+        float defaultSpeed = 1.0f;
         float sensitivity = 0.1f;
 
         // loop
@@ -351,6 +351,9 @@ void main()
 
             // first update cam stuff, then build view matrix
 
+            // speed multiplier
+            float speed = (glfw.GetKey(window, Keys.ShiftLeft) == (int)InputAction.Press) ? defaultSpeed * 2 : defaultSpeed;
+
             float step = speed * dt;
             if (glfw.GetKey(window, Keys.W) == (int)InputAction.Press)
                 camPosition += camForward * step;
@@ -362,7 +365,7 @@ void main()
                 camPosition += right * step;
             if (glfw.GetKey(window, Keys.Space) == (int)InputAction.Press)
                 camPosition += worldUp * step;
-            if (glfw.GetKey(window, Keys.ShiftLeft) == (int)InputAction.Press)
+            if (glfw.GetKey(window, Keys.ControlLeft) == (int)InputAction.Press)
                 camPosition -= worldUp * step;
 
             Mat4 view = Mat4.LookAt(camPosition, camPosition + camForward, new Vec3(0f, 1f, 0f));
