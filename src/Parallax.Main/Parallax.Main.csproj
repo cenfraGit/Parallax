@@ -17,4 +17,11 @@
     <ProjectReference Include="..\Parallax.Math\Parallax.Math.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Include="shaders\*">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+
 </Project>

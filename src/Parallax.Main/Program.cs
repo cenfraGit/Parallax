@@ -22,37 +22,6 @@ internal unsafe class Program
     float camYaw = 0.0f;
     float camPitch = 0.0f;
 
-    static string vsource =
-"""
-#version 330 core
-layout (location = 0) in vec3 aPos;
-layout (location = 1) in vec3 aCol;
-
-uniform mat4 uProjection;
-uniform mat4 uView;
-uniform mat4 uModel;
-
-out vec3 color;
-
-void main()
-{
-    color = aCol;
-    gl_Position = uProjection * uView * uModel * vec4(aPos, 1.0);
-}
-""";
-
-static string fsource =
-"""
-#version 330 core
-in vec3 color;
-out vec4 FragColor;
-void main()
-{
-    // FragColor = vec4(0.7f, 0.7f, 0.7f, 1.0f);
-    FragColor = vec4(color, 1.0f);
-}
-""";
-
     public static void Main()
     {
         var program = new Program();
@@ -205,10 +174,12 @@ void main()
         gl.EnableVertexAttribArray(1);
 
         uint vertexShader = gl.CreateShader(ShaderType.VertexShader);
+        string vsource = File.ReadAllText("shaders/default.vs");
         gl.ShaderSource(vertexShader, vsource);
         gl.CompileShader(vertexShader);
 
         uint fragmentShader = gl.CreateShader(ShaderType.FragmentShader);
+        string fsource = File.ReadAllText("shaders/default.fs");
         gl.ShaderSource(fragmentShader, fsource);
         gl.CompileShader(fragmentShader);
 
