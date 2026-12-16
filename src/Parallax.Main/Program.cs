@@ -95,50 +95,98 @@ void main()
         // setup
         // float[] vertices = {-0.5f, -0.5f, 0.5f, -0.5f, 0.0f, 0.5f};
 
-        float[] vertices =
-        {
-                -0.5f, -0.5f,  0.5f,  1f, 0f, 0f,
-                0.5f, -0.5f,  0.5f,  1f, 0f, 0f,
-                0.5f,  0.5f,  0.5f,  1f, 0f, 0f,
-                0.5f,  0.5f,  0.5f,  1f, 0f, 0f,
-                -0.5f,  0.5f,  0.5f,  1f, 0f, 0f,
-                -0.5f, -0.5f,  0.5f,  1f, 0f, 0f,
+        // float[] vertices =
+        // {
+        //         -0.5f, -0.5f,  0.5f,  1f, 0f, 0f,
+        //         0.5f, -0.5f,  0.5f,  1f, 0f, 0f,
+        //         0.5f,  0.5f,  0.5f,  1f, 0f, 0f,
+        //         0.5f,  0.5f,  0.5f,  1f, 0f, 0f,
+        //         -0.5f,  0.5f,  0.5f,  1f, 0f, 0f,
+        //         -0.5f, -0.5f,  0.5f,  1f, 0f, 0f,
 
-                0.5f, -0.5f, -0.5f,  0f, 1f, 0f,
-                -0.5f, -0.5f, -0.5f,  0f, 1f, 0f,
-                -0.5f,  0.5f, -0.5f,  0f, 1f, 0f,
-                -0.5f,  0.5f, -0.5f,  0f, 1f, 0f,
-                0.5f,  0.5f, -0.5f,  0f, 1f, 0f,
-                0.5f, -0.5f, -0.5f,  0f, 1f, 0f,
+        //         0.5f, -0.5f, -0.5f,  0f, 1f, 0f,
+        //         -0.5f, -0.5f, -0.5f,  0f, 1f, 0f,
+        //         -0.5f,  0.5f, -0.5f,  0f, 1f, 0f,
+        //         -0.5f,  0.5f, -0.5f,  0f, 1f, 0f,
+        //         0.5f,  0.5f, -0.5f,  0f, 1f, 0f,
+        //         0.5f, -0.5f, -0.5f,  0f, 1f, 0f,
 
-                0.5f, -0.5f,  0.5f,  0f, 0f, 1f,
-                0.5f, -0.5f, -0.5f,  0f, 0f, 1f,
-                0.5f,  0.5f, -0.5f,  0f, 0f, 1f,
-                0.5f,  0.5f, -0.5f,  0f, 0f, 1f,
-                0.5f,  0.5f,  0.5f,  0f, 0f, 1f,
-                0.5f, -0.5f,  0.5f,  0f, 0f, 1f,
+        //         0.5f, -0.5f,  0.5f,  0f, 0f, 1f,
+        //         0.5f, -0.5f, -0.5f,  0f, 0f, 1f,
+        //         0.5f,  0.5f, -0.5f,  0f, 0f, 1f,
+        //         0.5f,  0.5f, -0.5f,  0f, 0f, 1f,
+        //         0.5f,  0.5f,  0.5f,  0f, 0f, 1f,
+        //         0.5f, -0.5f,  0.5f,  0f, 0f, 1f,
 
-                -0.5f, -0.5f, -0.5f,  1f, 1f, 0f,
-                -0.5f, -0.5f,  0.5f,  1f, 1f, 0f,
-                -0.5f,  0.5f,  0.5f,  1f, 1f, 0f,
-                -0.5f,  0.5f,  0.5f,  1f, 1f, 0f,
-                -0.5f,  0.5f, -0.5f,  1f, 1f, 0f,
-                -0.5f, -0.5f, -0.5f,  1f, 1f, 0f,
+        //         -0.5f, -0.5f, -0.5f,  1f, 1f, 0f,
+        //         -0.5f, -0.5f,  0.5f,  1f, 1f, 0f,
+        //         -0.5f,  0.5f,  0.5f,  1f, 1f, 0f,
+        //         -0.5f,  0.5f,  0.5f,  1f, 1f, 0f,
+        //         -0.5f,  0.5f, -0.5f,  1f, 1f, 0f,
+        //         -0.5f, -0.5f, -0.5f,  1f, 1f, 0f,
 
-                -0.5f,  0.5f,  0.5f,  0f, 1f, 1f,
-                0.5f,  0.5f,  0.5f,  0f, 1f, 1f,
-                0.5f,  0.5f, -0.5f,  0f, 1f, 1f,
-                0.5f,  0.5f, -0.5f,  0f, 1f, 1f,
-                -0.5f,  0.5f, -0.5f,  0f, 1f, 1f,
-                -0.5f,  0.5f,  0.5f,  0f, 1f, 1f,
+        //         -0.5f,  0.5f,  0.5f,  0f, 1f, 1f,
+        //         0.5f,  0.5f,  0.5f,  0f, 1f, 1f,
+        //         0.5f,  0.5f, -0.5f,  0f, 1f, 1f,
+        //         0.5f,  0.5f, -0.5f,  0f, 1f, 1f,
+        //         -0.5f,  0.5f, -0.5f,  0f, 1f, 1f,
+        //         -0.5f,  0.5f,  0.5f,  0f, 1f, 1f,
 
-                -0.5f, -0.5f, -0.5f,  1f, 0f, 1f,
-                0.5f, -0.5f, -0.5f,  1f, 0f, 1f,
-                0.5f, -0.5f,  0.5f,  1f, 0f, 1f,
-                0.5f, -0.5f,  0.5f,  1f, 0f, 1f,
-                -0.5f, -0.5f,  0.5f,  1f, 0f, 1f,
-                -0.5f, -0.5f, -0.5f,  1f, 0f, 1f,
-        };
+        //         -0.5f, -0.5f, -0.5f,  1f, 0f, 1f,
+        //         0.5f, -0.5f, -0.5f,  1f, 0f, 1f,
+        //         0.5f, -0.5f,  0.5f,  1f, 0f, 1f,
+        //         0.5f, -0.5f,  0.5f,  1f, 0f, 1f,
+        //         -0.5f, -0.5f,  0.5f,  1f, 0f, 1f,
+        //         -0.5f, -0.5f, -0.5f,  1f, 0f, 1f,
+        // };
+
+        List<float> sphereVertices = [];
+
+        // for (float i = -89.0f; i < 0; i += 5)
+        // for (float a = 0.0f; a < 360; a += 20)
+        // {
+        //     sphereVertices.Add(MathF.Cos(i * MathF.PI / 180.0f) * MathF.Cos(a * MathF.PI / 180.0f));
+        //     sphereVertices.Add(MathF.Cos(i * MathF.PI / 180.0f));
+        //     sphereVertices.Add(MathF.Cos(i * MathF.PI / 180.0f) * MathF.Sin(a * MathF.PI / 180.0f));
+        //     sphereVertices.Add(0.5f);
+        //     sphereVertices.Add(0.5f);
+        //     sphereVertices.Add(0.5f);
+        // }
+
+
+        int radius = 1;
+        for (float i = -radius; i <= radius; i += 0.01f)
+            for (float a = 0.0f; a < 360; a += 10)
+            {
+                // we need to calculate the angle at this height
+                // angle from horizontal plane, to the point at the circumference we're working on
+
+                // we know that -5 is at -90deg, and 5 is at 90deg... is that linear?
+                // its a right triangle:
+                // our current height is the opposite
+                // hypothenuse is the radius
+                // WE NEED THE ADJACENT... which will be our radius at this height
+                //
+                // opposite/hypothenuse is sin...
+                float sinResult = i / radius;
+                // now use the sin to find theta
+                float theta = MathF.Asin(sinResult);
+                // then we can use theta to find the adjacent
+
+                // ... or use pythagoras...
+                float adjacent = MathF.Sqrt(radius*radius - i*i);
+
+                sphereVertices.Add(adjacent * MathF.Cos(a * MathF.PI / 180.0f));
+                sphereVertices.Add(i); // height at this point
+                sphereVertices.Add(adjacent * MathF.Sin(a * MathF.PI / 180.0f));
+                sphereVertices.Add(0.5f);
+                sphereVertices.Add(0.5f);
+                sphereVertices.Add(0.5f);
+            }
+
+
+
+        float[] vertices = sphereVertices.ToArray();
 
         uint vao;
         gl.GenVertexArrays(1, out vao);
@@ -324,9 +372,9 @@ void main()
             gl.UniformMatrix4(modelLoc, 1, false, model.M);
 
             gl.BindVertexArray(vao);
-            gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Line);
-            gl.Enable(EnableCap.CullFace);
-            gl.DrawArrays(GLEnum.Triangles, 0, (uint)vertices.Length);
+            // gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Line);
+            // gl.Enable(EnableCap.CullFace);
+            gl.DrawArrays(GLEnum.Points, 0, (uint)vertices.Length);
 
             glfw.SwapBuffers(window);
         }
