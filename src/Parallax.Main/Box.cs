@@ -9,51 +9,57 @@ namespace Parallax;
 
 internal sealed unsafe class Box : Object3D
 {
-    public Box(GL gl, float side = 0.5f) : base(gl)
+    public Box(GL gl, float lx = 1.0f, float ly = 1.0f, float lz = 1.0f) : base(gl)
     {
         float[] vertices =
         {
-                -side, -side,  side,  1f, 0f, 0f,
-                side, -side,  side,  1f, 0f, 0f,
-                side,  side,  side,  1f, 0f, 0f,
-                side,  side,  side,  1f, 0f, 0f,
-                -side,  side,  side,  1f, 0f, 0f,
-                -side, -side,  side,  1f, 0f, 0f,
+                // +z face
+                -lx, -ly,  lz,  1f, 0f, 0f, 0.0f, 0.0f, 1.0f,
+                lx, -ly,  lz,  1f, 0f, 0f, 0.0f, 0.0f, 1.0f,
+                lx,  ly,  lz,  1f, 0f, 0f, 0.0f, 0.0f, 1.0f,
+                lx,  ly,  lz,  1f, 0f, 0f, 0.0f, 0.0f, 1.0f,
+                -lx,  ly,  lz,  1f, 0f, 0f, 0.0f, 0.0f, 1.0f,
+                -lx, -ly,  lz,  1f, 0f, 0f, 0.0f, 0.0f, 1.0f,
 
-                side, -side, -side,  0f, 1f, 0f,
-                -side, -side, -side,  0f, 1f, 0f,
-                -side,  side, -side,  0f, 1f, 0f,
-                -side,  side, -side,  0f, 1f, 0f,
-                side,  side, -side,  0f, 1f, 0f,
-                side, -side, -side,  0f, 1f, 0f,
+                // -z face
+                lx, -ly, -lz,  0f, 1f, 0f, 0.0f, 0.0f, -1.0f,
+                -lx, -ly, -lz,  0f, 1f, 0f, 0.0f, 0.0f, -1.0f,
+                -lx,  ly, -lz,  0f, 1f, 0f, 0.0f, 0.0f, -1.0f,
+                -lx,  ly, -lz,  0f, 1f, 0f, 0.0f, 0.0f, -1.0f,
+                lx,  ly, -lz,  0f, 1f, 0f, 0.0f, 0.0f, -1.0f,
+                lx, -ly, -lz,  0f, 1f, 0f, 0.0f, 0.0f, -1.0f,
 
-                side, -side,  side,  0f, 0f, 1f,
-                side, -side, -side,  0f, 0f, 1f,
-                side,  side, -side,  0f, 0f, 1f,
-                side,  side, -side,  0f, 0f, 1f,
-                side,  side,  side,  0f, 0f, 1f,
-                side, -side,  side,  0f, 0f, 1f,
+                // +x face
+                lx, -ly,  lz,  0f, 0f, 1f, 1.0f, 0.0f, 0.0f,
+                lx, -ly, -lz,  0f, 0f, 1f, 1.0f, 0.0f, 0.0f,
+                lx,  ly, -lz,  0f, 0f, 1f, 1.0f, 0.0f, 0.0f,
+                lx,  ly, -lz,  0f, 0f, 1f, 1.0f, 0.0f, 0.0f,
+                lx,  ly,  lz,  0f, 0f, 1f, 1.0f, 0.0f, 0.0f,
+                lx, -ly,  lz,  0f, 0f, 1f, 1.0f, 0.0f, 0.0f,
 
-                -side, -side, -side,  1f, 1f, 0f,
-                -side, -side,  side,  1f, 1f, 0f,
-                -side,  side,  side,  1f, 1f, 0f,
-                -side,  side,  side,  1f, 1f, 0f,
-                -side,  side, -side,  1f, 1f, 0f,
-                -side, -side, -side,  1f, 1f, 0f,
+                // -x face
+                -lx, -ly, -lz,  1f, 1f, 0f, -1.0f, 0.0f, 0.0f,
+                -lx, -ly,  lz,  1f, 1f, 0f, -1.0f, 0.0f, 0.0f,
+                -lx,  ly,  lz,  1f, 1f, 0f, -1.0f, 0.0f, 0.0f,
+                -lx,  ly,  lz,  1f, 1f, 0f, -1.0f, 0.0f, 0.0f,
+                -lx,  ly, -lz,  1f, 1f, 0f, -1.0f, 0.0f, 0.0f,
+                -lx, -ly, -lz,  1f, 1f, 0f, -1.0f, 0.0f, 0.0f,
 
-                -side,  side,  side,  0f, 1f, 1f,
-                side,  side,  side,  0f, 1f, 1f,
-                side,  side, -side,  0f, 1f, 1f,
-                side,  side, -side,  0f, 1f, 1f,
-                -side,  side, -side,  0f, 1f, 1f,
-                -side,  side,  side,  0f, 1f, 1f,
+                // +y face
+                -lx,  ly,  lz,  0f, 1f, 1f, 0.0f, 1.0f, 0.0f,
+                lx,  ly,  lz,  0f, 1f, 1f, 0.0f, 1.0f, 0.0f,
+                lx,  ly, -lz,  0f, 1f, 1f, 0.0f, 1.0f, 0.0f,
+                lx,  ly, -lz,  0f, 1f, 1f, 0.0f, 1.0f, 0.0f,
+                -lx,  ly, -lz,  0f, 1f, 1f, 0.0f, 1.0f, 0.0f,
+                -lx,  ly,  lz,  0f, 1f, 1f, 0.0f, 1.0f, 0.0f,
 
-                -side, -side, -side,  1f, 0f, 1f,
-                side, -side, -side,  1f, 0f, 1f,
-                side, -side,  side,  1f, 0f, 1f,
-                side, -side,  side,  1f, 0f, 1f,
-                -side, -side,  side,  1f, 0f, 1f,
-                -side, -side, -side,  1f, 0f, 1f,
+                // -y face
+                -lx, -ly, -lz,  1f, 0f, 1f, 0.0f, -1.0f, 0.0f,
+                lx, -ly, -lz,  1f, 0f, 1f, 0.0f, -1.0f, 0.0f,
+                lx, -ly,  lz,  1f, 0f, 1f, 0.0f, -1.0f, 0.0f,
+                lx, -ly,  lz,  1f, 0f, 1f, 0.0f, -1.0f, 0.0f,
+                -lx, -ly,  lz,  1f, 0f, 1f, 0.0f, -1.0f, 0.0f,
+                -lx, -ly, -lz,  1f, 0f, 1f, 0.0f, -1.0f, 0.0f
         };
 
         gl.GenVertexArrays(1, out vao);
@@ -63,13 +69,15 @@ internal sealed unsafe class Box : Object3D
         gl.BindBuffer(BufferTargetARB.ArrayBuffer, vbo);
         gl.BufferData(BufferTargetARB.ArrayBuffer, (uint)(sizeof(float) * vertices.Length), vertices, BufferUsageARB.StaticDraw);
 
-        uint stride = 6 * sizeof(float);
+        uint stride = 9 * sizeof(float);
         gl.VertexAttribPointer(0, 3, GLEnum.Float, false, stride, (void*)0);
         gl.VertexAttribPointer(1, 3, GLEnum.Float, false, stride, (void*)(3 * sizeof(float)));
+        gl.VertexAttribPointer(2, 3, GLEnum.Float, false, stride, (void*)(6 * sizeof(float)));
         gl.EnableVertexAttribArray(0);
         gl.EnableVertexAttribArray(1);
+        gl.EnableVertexAttribArray(2);
 
-        vertexAmount = (uint)(vertices.Length / 6);
+        vertexAmount = (uint)(vertices.Length / 9);
 
         // ---------------------------------------------------- shaders
 
