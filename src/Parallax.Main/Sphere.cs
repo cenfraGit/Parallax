@@ -43,6 +43,7 @@ internal sealed unsafe class Sphere : Object3D
                 // WE NEED THE ADJACENT... which will be our radius at this height
                 float adjacent = MathF.Sqrt(radius*radius - i*i);
 
+                // this is our point
                 sphereVertices.Add(adjacent * MathF.Cos(a * MathF.PI / 180.0f));
                 sphereVertices.Add(i); // height at this point
                 sphereVertices.Add(adjacent * MathF.Sin(a * MathF.PI / 180.0f));
@@ -55,10 +56,47 @@ internal sealed unsafe class Sphere : Object3D
 
                 float newI = i + resHeight;
                 float newA = a + resAngle;
+
                 float adjacent2 = MathF.Sqrt(radius*radius - newI*newI);
 
+                // first we'll render at same angle, but increased height
+                sphereVertices.Add(adjacent2 * MathF.Cos(a * MathF.PI / 180.0f));
+                sphereVertices.Add(newI);
+                sphereVertices.Add(adjacent2 * MathF.Sin(a * MathF.PI / 180.0f));
+                sphereVertices.Add(0.5f);
+                sphereVertices.Add(0.0f);
+                sphereVertices.Add(0.0f);
+                sphereVertices.Add(1.0f);
+                sphereVertices.Add(0.0f);
+                sphereVertices.Add(0.0f);
+
+                // then we render og height, but increased angle
+
+                sphereVertices.Add(adjacent * MathF.Cos(newA * MathF.PI / 180.0f));
+                sphereVertices.Add(i); // height at this point
+                sphereVertices.Add(adjacent * MathF.Sin(newA * MathF.PI / 180.0f));
+                sphereVertices.Add(0.5f);
+                sphereVertices.Add(0.0f);
+                sphereVertices.Add(0.0f);
+                sphereVertices.Add(1.0f);
+                sphereVertices.Add(0.0f);
+                sphereVertices.Add(0.0f);
+
+                // then another triangle. starting at og angle, new height
+
+                sphereVertices.Add(adjacent2 * MathF.Cos(a * MathF.PI / 180.0f));
+                sphereVertices.Add(newI);
+                sphereVertices.Add(adjacent2 * MathF.Sin(a * MathF.PI / 180.0f));
+                sphereVertices.Add(0.5f);
+                sphereVertices.Add(0.0f);
+                sphereVertices.Add(0.0f);
+                sphereVertices.Add(1.0f);
+                sphereVertices.Add(0.0f);
+                sphereVertices.Add(0.0f);
+
+                // new height, new angle
                 sphereVertices.Add(adjacent2 * MathF.Cos(newA * MathF.PI / 180.0f));
-                sphereVertices.Add(i+0.1f); // height at this point
+                sphereVertices.Add(newI);
                 sphereVertices.Add(adjacent2 * MathF.Sin(newA * MathF.PI / 180.0f));
                 sphereVertices.Add(0.5f);
                 sphereVertices.Add(0.0f);
@@ -66,6 +104,19 @@ internal sealed unsafe class Sphere : Object3D
                 sphereVertices.Add(1.0f);
                 sphereVertices.Add(0.0f);
                 sphereVertices.Add(0.0f);
+
+                // og height, new a
+
+                sphereVertices.Add(adjacent * MathF.Cos(newA * MathF.PI / 180.0f));
+                sphereVertices.Add(i);
+                sphereVertices.Add(adjacent * MathF.Sin(newA * MathF.PI / 180.0f));
+                sphereVertices.Add(0.5f);
+                sphereVertices.Add(0.0f);
+                sphereVertices.Add(0.0f);
+                sphereVertices.Add(1.0f);
+                sphereVertices.Add(0.0f);
+                sphereVertices.Add(0.0f);
+
             }
 
         float[] vertices = sphereVertices.ToArray();
@@ -120,6 +171,7 @@ internal sealed unsafe class Sphere : Object3D
         gl.UseProgram(program);
         SetRenderUniforms(gl, DefaultLocs, projection, view);
 
+        gl.Enable(EnableCap.CullFace);
         gl.BindVertexArray(vao);
         gl.DrawArrays(GLEnum.Triangles, 0, (uint)vertexAmount);
     }
