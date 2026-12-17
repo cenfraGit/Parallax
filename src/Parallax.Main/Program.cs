@@ -78,101 +78,54 @@ internal unsafe class Program
 
         gl.ClearColor(0.0f, 0.0f, 0.2f, 1f);
 
-        // setup
-        // float[] vertices = {-0.5f, -0.5f, 0.5f, -0.5f, 0.0f, 0.5f};
+        // ---------------------------------------------------- cube
 
-        // float[] vertices =
-        // {
-        //         -0.5f, -0.5f,  0.5f,  1f, 0f, 0f,
-        //         0.5f, -0.5f,  0.5f,  1f, 0f, 0f,
-        //         0.5f,  0.5f,  0.5f,  1f, 0f, 0f,
-        //         0.5f,  0.5f,  0.5f,  1f, 0f, 0f,
-        //         -0.5f,  0.5f,  0.5f,  1f, 0f, 0f,
-        //         -0.5f, -0.5f,  0.5f,  1f, 0f, 0f,
+        float[] vertices =
+        {
+                -0.5f, -0.5f,  0.5f,  1f, 0f, 0f,
+                0.5f, -0.5f,  0.5f,  1f, 0f, 0f,
+                0.5f,  0.5f,  0.5f,  1f, 0f, 0f,
+                0.5f,  0.5f,  0.5f,  1f, 0f, 0f,
+                -0.5f,  0.5f,  0.5f,  1f, 0f, 0f,
+                -0.5f, -0.5f,  0.5f,  1f, 0f, 0f,
 
-        //         0.5f, -0.5f, -0.5f,  0f, 1f, 0f,
-        //         -0.5f, -0.5f, -0.5f,  0f, 1f, 0f,
-        //         -0.5f,  0.5f, -0.5f,  0f, 1f, 0f,
-        //         -0.5f,  0.5f, -0.5f,  0f, 1f, 0f,
-        //         0.5f,  0.5f, -0.5f,  0f, 1f, 0f,
-        //         0.5f, -0.5f, -0.5f,  0f, 1f, 0f,
+                0.5f, -0.5f, -0.5f,  0f, 1f, 0f,
+                -0.5f, -0.5f, -0.5f,  0f, 1f, 0f,
+                -0.5f,  0.5f, -0.5f,  0f, 1f, 0f,
+                -0.5f,  0.5f, -0.5f,  0f, 1f, 0f,
+                0.5f,  0.5f, -0.5f,  0f, 1f, 0f,
+                0.5f, -0.5f, -0.5f,  0f, 1f, 0f,
 
-        //         0.5f, -0.5f,  0.5f,  0f, 0f, 1f,
-        //         0.5f, -0.5f, -0.5f,  0f, 0f, 1f,
-        //         0.5f,  0.5f, -0.5f,  0f, 0f, 1f,
-        //         0.5f,  0.5f, -0.5f,  0f, 0f, 1f,
-        //         0.5f,  0.5f,  0.5f,  0f, 0f, 1f,
-        //         0.5f, -0.5f,  0.5f,  0f, 0f, 1f,
+                0.5f, -0.5f,  0.5f,  0f, 0f, 1f,
+                0.5f, -0.5f, -0.5f,  0f, 0f, 1f,
+                0.5f,  0.5f, -0.5f,  0f, 0f, 1f,
+                0.5f,  0.5f, -0.5f,  0f, 0f, 1f,
+                0.5f,  0.5f,  0.5f,  0f, 0f, 1f,
+                0.5f, -0.5f,  0.5f,  0f, 0f, 1f,
 
-        //         -0.5f, -0.5f, -0.5f,  1f, 1f, 0f,
-        //         -0.5f, -0.5f,  0.5f,  1f, 1f, 0f,
-        //         -0.5f,  0.5f,  0.5f,  1f, 1f, 0f,
-        //         -0.5f,  0.5f,  0.5f,  1f, 1f, 0f,
-        //         -0.5f,  0.5f, -0.5f,  1f, 1f, 0f,
-        //         -0.5f, -0.5f, -0.5f,  1f, 1f, 0f,
+                -0.5f, -0.5f, -0.5f,  1f, 1f, 0f,
+                -0.5f, -0.5f,  0.5f,  1f, 1f, 0f,
+                -0.5f,  0.5f,  0.5f,  1f, 1f, 0f,
+                -0.5f,  0.5f,  0.5f,  1f, 1f, 0f,
+                -0.5f,  0.5f, -0.5f,  1f, 1f, 0f,
+                -0.5f, -0.5f, -0.5f,  1f, 1f, 0f,
 
-        //         -0.5f,  0.5f,  0.5f,  0f, 1f, 1f,
-        //         0.5f,  0.5f,  0.5f,  0f, 1f, 1f,
-        //         0.5f,  0.5f, -0.5f,  0f, 1f, 1f,
-        //         0.5f,  0.5f, -0.5f,  0f, 1f, 1f,
-        //         -0.5f,  0.5f, -0.5f,  0f, 1f, 1f,
-        //         -0.5f,  0.5f,  0.5f,  0f, 1f, 1f,
+                -0.5f,  0.5f,  0.5f,  0f, 1f, 1f,
+                0.5f,  0.5f,  0.5f,  0f, 1f, 1f,
+                0.5f,  0.5f, -0.5f,  0f, 1f, 1f,
+                0.5f,  0.5f, -0.5f,  0f, 1f, 1f,
+                -0.5f,  0.5f, -0.5f,  0f, 1f, 1f,
+                -0.5f,  0.5f,  0.5f,  0f, 1f, 1f,
 
-        //         -0.5f, -0.5f, -0.5f,  1f, 0f, 1f,
-        //         0.5f, -0.5f, -0.5f,  1f, 0f, 1f,
-        //         0.5f, -0.5f,  0.5f,  1f, 0f, 1f,
-        //         0.5f, -0.5f,  0.5f,  1f, 0f, 1f,
-        //         -0.5f, -0.5f,  0.5f,  1f, 0f, 1f,
-        //         -0.5f, -0.5f, -0.5f,  1f, 0f, 1f,
-        // };
+                -0.5f, -0.5f, -0.5f,  1f, 0f, 1f,
+                0.5f, -0.5f, -0.5f,  1f, 0f, 1f,
+                0.5f, -0.5f,  0.5f,  1f, 0f, 1f,
+                0.5f, -0.5f,  0.5f,  1f, 0f, 1f,
+                -0.5f, -0.5f,  0.5f,  1f, 0f, 1f,
+                -0.5f, -0.5f, -0.5f,  1f, 0f, 1f,
+        };
 
-        List<float> sphereVertices = [];
-
-        // for (float i = -89.0f; i < 0; i += 5)
-        // for (float a = 0.0f; a < 360; a += 20)
-        // {
-        //     sphereVertices.Add(MathF.Cos(i * MathF.PI / 180.0f) * MathF.Cos(a * MathF.PI / 180.0f));
-        //     sphereVertices.Add(MathF.Cos(i * MathF.PI / 180.0f));
-        //     sphereVertices.Add(MathF.Cos(i * MathF.PI / 180.0f) * MathF.Sin(a * MathF.PI / 180.0f));
-        //     sphereVertices.Add(0.5f);
-        //     sphereVertices.Add(0.5f);
-        //     sphereVertices.Add(0.5f);
-        // }
-
-
-        int radius = 1;
-        for (float i = -radius; i <= radius; i += 0.01f)
-            for (float a = 0.0f; a < 360; a += 10)
-            {
-                // we need to calculate the angle at this height
-                // angle from horizontal plane, to the point at the circumference we're working on
-
-                // we know that -5 is at -90deg, and 5 is at 90deg... is that linear?
-                // its a right triangle:
-                // our current height is the opposite
-                // hypothenuse is the radius
-                // WE NEED THE ADJACENT... which will be our radius at this height
-                //
-                // opposite/hypothenuse is sin...
-                float sinResult = i / radius;
-                // now use the sin to find theta
-                float theta = MathF.Asin(sinResult);
-                // then we can use theta to find the adjacent
-
-                // ... or use pythagoras...
-                float adjacent = MathF.Sqrt(radius*radius - i*i);
-
-                sphereVertices.Add(adjacent * MathF.Cos(a * MathF.PI / 180.0f));
-                sphereVertices.Add(i); // height at this point
-                sphereVertices.Add(adjacent * MathF.Sin(a * MathF.PI / 180.0f));
-                sphereVertices.Add(0.5f);
-                sphereVertices.Add(0.5f);
-                sphereVertices.Add(0.5f);
-            }
-
-
-
-        float[] vertices = sphereVertices.ToArray();
+        // float[] vertices = GetSphereVertices(1.0f);
 
         uint vao;
         gl.GenVertexArrays(1, out vao);
@@ -183,12 +136,46 @@ internal unsafe class Program
         gl.BindBuffer(BufferTargetARB.ArrayBuffer, vbo);
         gl.BufferData(BufferTargetARB.ArrayBuffer, (uint)(sizeof(float) * vertices.Length), vertices, BufferUsageARB.StaticDraw);
 
-        // gl.VertexAttribPointer(0, 2, GLEnum.Float, false, 2 * sizeof(float), (void*)0);
         uint stride = 6 * sizeof(float);
         gl.VertexAttribPointer(0, 3, GLEnum.Float, false, stride, (void*)0);
         gl.VertexAttribPointer(1, 3, GLEnum.Float, false, stride, (void*)(3 * sizeof(float)));
         gl.EnableVertexAttribArray(0);
         gl.EnableVertexAttribArray(1);
+
+        // ---------------------------------------------------- plane
+
+        float planeX = 3.0f;
+        float planeY = 3.0f;
+        float planeZ = 3.0f;
+
+        float px = planeX / 2;
+        float py = planeY / 2;
+        float pz = planeZ / 2;
+        float[] verticesPlane =
+        {
+            -px, 0.0f, -pz, 1.0f, 1.0f, 1.0f,
+            -px, 0.0f, pz, 1.0f, 1.0f, 1.0f,
+            px, 0.0f, -pz, 1.0f, 1.0f, 1.0f,
+            -px, 0.0f, pz, 1.0f, 1.0f, 1.0f,
+            px, 0.0f, pz, 1.0f, 1.0f, 1.0f,
+            px, 0.0f, -pz, 1.0f, 1.0f, 1.0f
+        };
+
+        uint vaoPlane;
+        gl.GenVertexArrays(1, out vaoPlane);
+        gl.BindVertexArray(vaoPlane);
+
+        uint vboPlane;
+        gl.GenBuffers(1, out vboPlane);
+        gl.BindBuffer(BufferTargetARB.ArrayBuffer, vboPlane);
+        gl.BufferData(BufferTargetARB.ArrayBuffer, (uint)(sizeof(float) * verticesPlane.Length), verticesPlane, BufferUsageARB.StaticDraw);
+
+        gl.VertexAttribPointer(0, 3, GLEnum.Float, false, stride, (void*)0);
+        gl.VertexAttribPointer(1, 3, GLEnum.Float, false, stride, (void*)(3 * sizeof(float)));
+        gl.EnableVertexAttribArray(0);
+        gl.EnableVertexAttribArray(1);
+
+        // ---------------------------------------------------- shaders
 
         uint vertexShader = gl.CreateShader(ShaderType.VertexShader);
         string vsource = File.ReadAllText("shaders/default.vs");
@@ -215,6 +202,7 @@ internal unsafe class Program
 
         gl.LineWidth(5);
         gl.PointSize(5);
+        gl.Enable(EnableCap.DepthTest);
 
         double lastTime = glfw.GetTime();
         float defaultSpeed = 1.0f;
@@ -241,7 +229,7 @@ internal unsafe class Program
                 camPitch = Math.Clamp(camPitch, -89.0f, 89.0f);
             }
 
-            gl.Clear(ClearBufferMask.ColorBufferBit);
+            gl.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
 
             gl.UseProgram(program);
 
@@ -279,10 +267,14 @@ internal unsafe class Program
             gl.UniformMatrix4(viewLoc, 1, false, view.M);
             gl.UniformMatrix4(modelLoc, 1, false, model.M);
 
+            gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Fill);
             gl.BindVertexArray(vao);
-            // gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Line);
-            // gl.Enable(EnableCap.CullFace);
-            gl.DrawArrays(GLEnum.Points, 0, (uint)vertices.Length);
+            gl.Enable(EnableCap.CullFace);
+            gl.DrawArrays(GLEnum.Triangles, 0, (uint)vertices.Length / 6);
+
+            gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Line);
+            gl.BindVertexArray(vaoPlane);
+            gl.DrawArrays(GLEnum.Triangles, 0, (uint)verticesPlane.Length / 6);
 
             glfw.SwapBuffers(window);
         }
@@ -319,6 +311,35 @@ internal unsafe class Program
             holdingMouse = false;
         }
     }
+
+    // --------------------------------------------------------------------------------
+    // shapes
+    // --------------------------------------------------------------------------------
+
+    private float[] GetSphereVertices(float radius)
+    {
+        List<float> sphereVertices = [];
+
+        for (float i = -radius; i <= radius; i += 0.01f)
+            for (float a = 0.0f; a < 360; a += 10)
+            {
+                // its a right triangle:
+                // our current height is the opposite
+                // hypothenuse is the radius
+                // WE NEED THE ADJACENT... which will be our radius at this height
+                float adjacent = MathF.Sqrt(radius*radius - i*i);
+
+                sphereVertices.Add(adjacent * MathF.Cos(a * MathF.PI / 180.0f));
+                sphereVertices.Add(i); // height at this point
+                sphereVertices.Add(adjacent * MathF.Sin(a * MathF.PI / 180.0f));
+                sphereVertices.Add(0.5f);
+                sphereVertices.Add(0.5f);
+                sphereVertices.Add(0.5f);
+            }
+
+        return sphereVertices.ToArray();
+    }
+
     // --------------------------------------------------------------------------------
     // misc
     // --------------------------------------------------------------------------------
