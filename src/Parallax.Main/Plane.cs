@@ -14,14 +14,15 @@ internal sealed unsafe class Plane : Object3D
         float px = planeX / 2;
         float py = planeY / 2;
         float pz = planeZ / 2;
+        // position, color, normal
         float[] vertices =
         {
-            -px, 0.0f, -pz, 1.0f, 1.0f, 1.0f,
-            -px, 0.0f, pz, 0.0f, 1.0f, 1.0f,
-            px, 0.0f, -pz, 0.0f, 0.0f, 1.0f,
-            -px, 0.0f, pz, 0.0f, 0.0f, 1.0f,
-            px, 0.0f, pz, 0.0f, 1.0f, 1.0f,
-            px, 0.0f, -pz, 1.0f, 1.0f, 1.0f
+            -px, 0.0f, -pz,   1.0f, 1.0f, 1.0f,   0.0f, 1.0f, 0.0f,
+            -px, 0.0f, pz,    0.0f, 1.0f, 1.0f,   0.0f, 1.0f, 0.0f,
+             px, 0.0f, -pz,   0.0f, 0.0f, 1.0f,   0.0f, 1.0f, 0.0f,
+            -px, 0.0f, pz,    0.0f, 0.0f, 1.0f,   0.0f, 1.0f, 0.0f,
+             px, 0.0f, pz,    0.0f, 1.0f, 1.0f,   0.0f, 1.0f, 0.0f,
+             px, 0.0f, -pz,   1.0f, 1.0f, 1.0f,   0.0f, 1.0f, 0.0f,
         };
 
         gl.GenVertexArrays(1, out vao);
@@ -31,13 +32,15 @@ internal sealed unsafe class Plane : Object3D
         gl.BindBuffer(BufferTargetARB.ArrayBuffer, vbo);
         gl.BufferData(BufferTargetARB.ArrayBuffer, (uint)(sizeof(float) * vertices.Length), vertices, BufferUsageARB.StaticDraw);
 
-        uint stride = 6 * sizeof(float);
+        uint stride = 9 * sizeof(float);
         gl.VertexAttribPointer(0, 3, GLEnum.Float, false, stride, (void*)0);
         gl.VertexAttribPointer(1, 3, GLEnum.Float, false, stride, (void*)(3 * sizeof(float)));
+        gl.VertexAttribPointer(2, 3, GLEnum.Float, false, stride, (void*)(6 * sizeof(float)));
         gl.EnableVertexAttribArray(0);
         gl.EnableVertexAttribArray(1);
+        gl.EnableVertexAttribArray(2);
 
-        vertexAmount = (uint)(vertices.Length / 6);
+        vertexAmount = (uint)(vertices.Length / 9);
 
         // ---------------------------------------------------- shaders
 
@@ -59,22 +62,18 @@ internal sealed unsafe class Plane : Object3D
         gl.DeleteShader(vertexShader);
         gl.DeleteShader(fragmentShader);
 
-        projectionLoc = gl.GetUniformLocation(program, "uProjection");
-        viewLoc = gl.GetUniformLocation(program, "uView");
-        modelLoc = gl.GetUniformLocation(program, "uModel");
+        DefaultLocs = new UniformLocs
+        {
+            Projection = gl.GetUniformLocation(program, "uProjection"),
+            View = gl.GetUniformLocation(program, "uView"),
+            Model = gl.GetUniformLocation(program, "uModel")
+        };
     }
 
     public override void Draw(GL gl, Mat4 projection, Mat4 view)
     {
         gl.UseProgram(program);
-
-        gl.UniformMatrix4(projectionLoc, 1, false, projection.M);
-        gl.UniformMatrix4(viewLoc, 1, false, view.M);
-
-        fixed (float* ptr = model.M)
-        {
-            gl.UniformMatrix4(modelLoc, 1, false, ptr);
-        }
+        SetRenderUniforms(gl, DefaultLocs, projection, view);
 
         gl.BindVertexArray(vao);
         gl.Disable(EnableCap.CullFace); // so it can be seen from both sides
