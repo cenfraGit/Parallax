@@ -78,127 +78,8 @@ internal unsafe class Program
 
         gl.ClearColor(0.0f, 0.0f, 0.2f, 1f);
 
-        // ---------------------------------------------------- cube
-
-        float[] vertices =
-        {
-                -0.5f, -0.5f,  0.5f,  1f, 0f, 0f,
-                0.5f, -0.5f,  0.5f,  1f, 0f, 0f,
-                0.5f,  0.5f,  0.5f,  1f, 0f, 0f,
-                0.5f,  0.5f,  0.5f,  1f, 0f, 0f,
-                -0.5f,  0.5f,  0.5f,  1f, 0f, 0f,
-                -0.5f, -0.5f,  0.5f,  1f, 0f, 0f,
-
-                0.5f, -0.5f, -0.5f,  0f, 1f, 0f,
-                -0.5f, -0.5f, -0.5f,  0f, 1f, 0f,
-                -0.5f,  0.5f, -0.5f,  0f, 1f, 0f,
-                -0.5f,  0.5f, -0.5f,  0f, 1f, 0f,
-                0.5f,  0.5f, -0.5f,  0f, 1f, 0f,
-                0.5f, -0.5f, -0.5f,  0f, 1f, 0f,
-
-                0.5f, -0.5f,  0.5f,  0f, 0f, 1f,
-                0.5f, -0.5f, -0.5f,  0f, 0f, 1f,
-                0.5f,  0.5f, -0.5f,  0f, 0f, 1f,
-                0.5f,  0.5f, -0.5f,  0f, 0f, 1f,
-                0.5f,  0.5f,  0.5f,  0f, 0f, 1f,
-                0.5f, -0.5f,  0.5f,  0f, 0f, 1f,
-
-                -0.5f, -0.5f, -0.5f,  1f, 1f, 0f,
-                -0.5f, -0.5f,  0.5f,  1f, 1f, 0f,
-                -0.5f,  0.5f,  0.5f,  1f, 1f, 0f,
-                -0.5f,  0.5f,  0.5f,  1f, 1f, 0f,
-                -0.5f,  0.5f, -0.5f,  1f, 1f, 0f,
-                -0.5f, -0.5f, -0.5f,  1f, 1f, 0f,
-
-                -0.5f,  0.5f,  0.5f,  0f, 1f, 1f,
-                0.5f,  0.5f,  0.5f,  0f, 1f, 1f,
-                0.5f,  0.5f, -0.5f,  0f, 1f, 1f,
-                0.5f,  0.5f, -0.5f,  0f, 1f, 1f,
-                -0.5f,  0.5f, -0.5f,  0f, 1f, 1f,
-                -0.5f,  0.5f,  0.5f,  0f, 1f, 1f,
-
-                -0.5f, -0.5f, -0.5f,  1f, 0f, 1f,
-                0.5f, -0.5f, -0.5f,  1f, 0f, 1f,
-                0.5f, -0.5f,  0.5f,  1f, 0f, 1f,
-                0.5f, -0.5f,  0.5f,  1f, 0f, 1f,
-                -0.5f, -0.5f,  0.5f,  1f, 0f, 1f,
-                -0.5f, -0.5f, -0.5f,  1f, 0f, 1f,
-        };
-
-        // float[] vertices = GetSphereVertices(1.0f);
-
-        uint vao;
-        gl.GenVertexArrays(1, out vao);
-        gl.BindVertexArray(vao);
-
-        uint vbo;
-        gl.GenBuffers(1, out vbo);
-        gl.BindBuffer(BufferTargetARB.ArrayBuffer, vbo);
-        gl.BufferData(BufferTargetARB.ArrayBuffer, (uint)(sizeof(float) * vertices.Length), vertices, BufferUsageARB.StaticDraw);
-
-        uint stride = 6 * sizeof(float);
-        gl.VertexAttribPointer(0, 3, GLEnum.Float, false, stride, (void*)0);
-        gl.VertexAttribPointer(1, 3, GLEnum.Float, false, stride, (void*)(3 * sizeof(float)));
-        gl.EnableVertexAttribArray(0);
-        gl.EnableVertexAttribArray(1);
-
-        // ---------------------------------------------------- plane
-
-        float planeX = 3.0f;
-        float planeY = 3.0f;
-        float planeZ = 3.0f;
-
-        float px = planeX / 2;
-        float py = planeY / 2;
-        float pz = planeZ / 2;
-        float[] verticesPlane =
-        {
-            -px, 0.0f, -pz, 1.0f, 1.0f, 1.0f,
-            -px, 0.0f, pz, 1.0f, 1.0f, 1.0f,
-            px, 0.0f, -pz, 1.0f, 1.0f, 1.0f,
-            -px, 0.0f, pz, 1.0f, 1.0f, 1.0f,
-            px, 0.0f, pz, 1.0f, 1.0f, 1.0f,
-            px, 0.0f, -pz, 1.0f, 1.0f, 1.0f
-        };
-
-        uint vaoPlane;
-        gl.GenVertexArrays(1, out vaoPlane);
-        gl.BindVertexArray(vaoPlane);
-
-        uint vboPlane;
-        gl.GenBuffers(1, out vboPlane);
-        gl.BindBuffer(BufferTargetARB.ArrayBuffer, vboPlane);
-        gl.BufferData(BufferTargetARB.ArrayBuffer, (uint)(sizeof(float) * verticesPlane.Length), verticesPlane, BufferUsageARB.StaticDraw);
-
-        gl.VertexAttribPointer(0, 3, GLEnum.Float, false, stride, (void*)0);
-        gl.VertexAttribPointer(1, 3, GLEnum.Float, false, stride, (void*)(3 * sizeof(float)));
-        gl.EnableVertexAttribArray(0);
-        gl.EnableVertexAttribArray(1);
-
-        // ---------------------------------------------------- shaders
-
-        uint vertexShader = gl.CreateShader(ShaderType.VertexShader);
-        string vsource = File.ReadAllText("shaders/default.vs");
-        gl.ShaderSource(vertexShader, vsource);
-        gl.CompileShader(vertexShader);
-
-        uint fragmentShader = gl.CreateShader(ShaderType.FragmentShader);
-        string fsource = File.ReadAllText("shaders/default.fs");
-        gl.ShaderSource(fragmentShader, fsource);
-        gl.CompileShader(fragmentShader);
-
-        uint program = gl.CreateProgram();
-        gl.AttachShader(program, vertexShader);
-        gl.AttachShader(program, fragmentShader);
-        gl.LinkProgram(program);
-
-        gl.DeleteShader(vertexShader);
-        gl.DeleteShader(fragmentShader);
-
-        // load uniforms
-        int projectionLoc = gl.GetUniformLocation(program, "uProjection");
-        int viewLoc = gl.GetUniformLocation(program, "uView");
-        int modelLoc = gl.GetUniformLocation(program, "uModel");
+        Object3D cube = new Box(gl);
+        Object3D plane = new Plane(gl);
 
         gl.LineWidth(5);
         gl.PointSize(5);
@@ -231,12 +112,15 @@ internal unsafe class Program
 
             gl.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
 
-            gl.UseProgram(program);
+            gl.UseProgram(cube.program);
+            int projectionLoc = gl.GetUniformLocation(cube.program, "uProjection");
+            int viewLoc = gl.GetUniformLocation(cube.program, "uView");
+            int modelLoc = gl.GetUniformLocation(cube.program, "uModel");
 
             float t = (float)glfw.GetTime();
             Mat4 projection = Mat4.Perspective(MathF.PI / 2.0f, screenWidth / (float)screenHeight, 0.1f, 100.0f);
-            // Mat4 model = Mat4.Translation(0, 0, -3) * Mat4.RotationY(t);
-            Mat4 model = Mat4.Translation(0, 0, -3);
+            Mat4 model = Mat4.Translation(0, 0, -3) * Mat4.RotationY(t);
+            // Mat4 model = Mat4.Translation(0, 0, -3);
 
             Vec3 camForward = GetCameraForward();
             Vec3 worldUp = new Vec3(0f, 1f, 0f);
@@ -268,13 +152,15 @@ internal unsafe class Program
             gl.UniformMatrix4(modelLoc, 1, false, model.M);
 
             gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Fill);
-            gl.BindVertexArray(vao);
+            gl.BindVertexArray(cube.vao);
             gl.Enable(EnableCap.CullFace);
-            gl.DrawArrays(GLEnum.Triangles, 0, (uint)vertices.Length / 6);
+            gl.DrawArrays(GLEnum.Triangles, 0, (uint)cube.vertexAmount);
+            gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Line);
+            gl.DrawArrays(GLEnum.Triangles, 0, (uint)cube.vertexAmount);
 
             gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Line);
-            gl.BindVertexArray(vaoPlane);
-            gl.DrawArrays(GLEnum.Triangles, 0, (uint)verticesPlane.Length / 6);
+            gl.BindVertexArray(plane.vao);
+            gl.DrawArrays(GLEnum.Triangles, 0, (uint)plane.vertexAmount);
 
             glfw.SwapBuffers(window);
         }
