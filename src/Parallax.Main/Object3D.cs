@@ -25,6 +25,33 @@ internal abstract unsafe class Object3D
 
     internal Object3D(GL gl)
     {
+        // ---------------------------------------------------- default shaders
+
+        uint vertexShader = gl.CreateShader(ShaderType.VertexShader);
+        string vsource = File.ReadAllText("shaders/default.vs");
+        gl.ShaderSource(vertexShader, vsource);
+        gl.CompileShader(vertexShader);
+
+        uint fragmentShader = gl.CreateShader(ShaderType.FragmentShader);
+        string fsource = File.ReadAllText("shaders/default.fs");
+        gl.ShaderSource(fragmentShader, fsource);
+        gl.CompileShader(fragmentShader);
+
+        program = gl.CreateProgram();
+        gl.AttachShader(program, vertexShader);
+        gl.AttachShader(program, fragmentShader);
+        gl.LinkProgram(program);
+
+        gl.DeleteShader(vertexShader);
+        gl.DeleteShader(fragmentShader);
+
+        DefaultLocs = new UniformLocs
+        {
+            Projection = gl.GetUniformLocation(program, "uProjection"),
+            View = gl.GetUniformLocation(program, "uView"),
+            Model = gl.GetUniformLocation(program, "uModel")
+        };
+
         // ---------------------------------------------------- wireframe shader
 
         uint vsWireframe = gl.CreateShader(ShaderType.VertexShader);
