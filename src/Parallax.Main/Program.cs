@@ -84,6 +84,9 @@ internal unsafe class Program
         Object3D cube = new Box(gl);
         Object3D plane = new Plane(gl);
 
+        cube.model = Mat4.Translation(0, 0, -3);
+        plane.model = Mat4.Translation(0, 0, -3);
+
         gl.LineWidth(5);
         gl.PointSize(5);
         gl.Enable(EnableCap.DepthTest);
@@ -98,36 +101,18 @@ internal unsafe class Program
 
             gl.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
 
-            gl.UseProgram(cube.program);
-            int projectionLoc = gl.GetUniformLocation(cube.program, "uProjection");
-            int viewLoc = gl.GetUniformLocation(cube.program, "uView");
-            int modelLoc = gl.GetUniformLocation(cube.program, "uModel");
-
-            float t = (float)glfw.GetTime();
-            Mat4 projection = Mat4.Perspective(MathF.PI / 2.0f, screenWidth / (float)screenHeight, 0.1f, 100.0f);
-            Mat4 model = Mat4.Translation(0, 0, -3) * Mat4.RotationY(t);
-            // Mat4 model = Mat4.Translation(0, 0, -3);
-
             Vec3 camForward = GetCameraForward();
             Vec3 worldUp = new Vec3(0f, 1f, 0f);
             Vec3 right = Vec3.Normalize(Vec3.Cross(camForward, worldUp));
 
             Mat4 view = Mat4.LookAt(camPosition, camPosition + camForward, new Vec3(0f, 1f, 0f));
+            Mat4 projection = Mat4.Perspective(MathF.PI / 2.0f, screenWidth / (float)screenHeight, 0.1f, 100.0f);
 
-            gl.UniformMatrix4(projectionLoc, 1, false, projection.M);
-            gl.UniformMatrix4(viewLoc, 1, false, view.M);
-            gl.UniformMatrix4(modelLoc, 1, false, model.M);
+            float t = (float)glfw.GetTime();
+            cube.model = Mat4.Translation(0, 0, -3) * Mat4.RotationY(t);
 
-            gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Fill);
-            gl.BindVertexArray(cube.vao);
-            gl.Enable(EnableCap.CullFace);
-            gl.DrawArrays(GLEnum.Triangles, 0, (uint)cube.vertexAmount);
-            gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Line);
-            gl.DrawArrays(GLEnum.Triangles, 0, (uint)cube.vertexAmount);
-
-            gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Line);
-            gl.BindVertexArray(plane.vao);
-            gl.DrawArrays(GLEnum.Triangles, 0, (uint)plane.vertexAmount);
+            cube.Draw(gl, projection, view);
+            plane.Draw(gl, projection, view);
 
             glfw.SwapBuffers(window);
         }

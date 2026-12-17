@@ -90,5 +90,29 @@ internal sealed unsafe class Box : Object3D
 
         gl.DeleteShader(vertexShader);
         gl.DeleteShader(fragmentShader);
+
+        projectionLoc = gl.GetUniformLocation(program, "uProjection");
+        viewLoc = gl.GetUniformLocation(program, "uView");
+        modelLoc = gl.GetUniformLocation(program, "uModel");
+    }
+
+    public override void Draw(GL gl, Mat4 projection, Mat4 view)
+    {
+        gl.UseProgram(program);
+
+        gl.UniformMatrix4(projectionLoc, 1, false, projection.M);
+        gl.UniformMatrix4(viewLoc, 1, false, view.M);
+
+        fixed (float* ptr = model.M)
+        {
+            gl.UniformMatrix4(modelLoc, 1, false, ptr);
+        }
+
+        gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Fill);
+        gl.BindVertexArray(vao);
+        gl.Enable(EnableCap.CullFace);
+        gl.DrawArrays(GLEnum.Triangles, 0, (uint)vertexAmount);
+        gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Line);
+        gl.DrawArrays(GLEnum.Triangles, 0, (uint)vertexAmount);
     }
 }
