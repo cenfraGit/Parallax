@@ -84,7 +84,7 @@ internal unsafe class Program
         Object3D cube = new Box(gl);
         Object3D plane = new Plane(gl, 8, 8, 8);
         // Object3D sphere = new Sphere(gl, 5, 10f, 1f, new Vec3(0.5f, 0.0f, 0.0f));
-        Object3D sphere = new Sphere(gl, 2);
+        Object3D sphere = new Sphere(gl, 2, 10, 0.05f);
 
         cube.model = Mat4.Translation(0, 0, -3);
         plane.model = Mat4.Translation(0, -1.1f, -3);
