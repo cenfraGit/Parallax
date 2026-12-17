@@ -9,7 +9,7 @@ namespace Parallax;
 
 internal sealed unsafe class Box : Object3D
 {
-    public Box(GL gl, float side = 0.5f)
+    public Box(GL gl, float side = 0.5f) : base(gl)
     {
         float[] vertices =
         {
@@ -108,11 +108,7 @@ internal sealed unsafe class Box : Object3D
             gl.UniformMatrix4(modelLoc, 1, false, ptr);
         }
 
-        gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Fill);
         gl.BindVertexArray(vao);
-        gl.Enable(EnableCap.CullFace);
-        gl.DrawArrays(GLEnum.Triangles, 0, (uint)vertexAmount);
-        gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Line);
         gl.DrawArrays(GLEnum.Triangles, 0, (uint)vertexAmount);
     }
 }

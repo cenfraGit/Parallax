@@ -9,7 +9,7 @@ namespace Parallax;
 
 internal sealed unsafe class Plane : Object3D
 {
-    public Plane(GL gl, float planeX = 1.0f, float planeY = 1.0f, float planeZ = 1.0f)
+    public Plane(GL gl, float planeX = 1.0f, float planeY = 1.0f, float planeZ = 1.0f) : base(gl)
     {
         float px = planeX / 2;
         float py = planeY / 2;
@@ -17,10 +17,10 @@ internal sealed unsafe class Plane : Object3D
         float[] vertices =
         {
             -px, 0.0f, -pz, 1.0f, 1.0f, 1.0f,
-            -px, 0.0f, pz, 1.0f, 1.0f, 1.0f,
-            px, 0.0f, -pz, 1.0f, 1.0f, 1.0f,
-            -px, 0.0f, pz, 1.0f, 1.0f, 1.0f,
-            px, 0.0f, pz, 1.0f, 1.0f, 1.0f,
+            -px, 0.0f, pz, 0.0f, 1.0f, 1.0f,
+            px, 0.0f, -pz, 0.0f, 0.0f, 1.0f,
+            -px, 0.0f, pz, 0.0f, 0.0f, 1.0f,
+            px, 0.0f, pz, 0.0f, 1.0f, 1.0f,
             px, 0.0f, -pz, 1.0f, 1.0f, 1.0f
         };
 
@@ -76,15 +76,11 @@ internal sealed unsafe class Plane : Object3D
             gl.UniformMatrix4(modelLoc, 1, false, ptr);
         }
 
-        // gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Fill);
-        // gl.BindVertexArray(vao);
-        // gl.Enable(EnableCap.CullFace);
-        // gl.DrawArrays(GLEnum.Triangles, 0, (uint)vertexAmount);
-        // gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Line);
-        // gl.DrawArrays(GLEnum.Triangles, 0, (uint)vertexAmount);
-
-        gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Line);
         gl.BindVertexArray(vao);
+        gl.Disable(EnableCap.CullFace); // so it can be seen from both sides
         gl.DrawArrays(GLEnum.Triangles, 0, (uint)vertexAmount);
+
+        // restore for other objects
+        gl.Enable(EnableCap.CullFace);
     }
 }

@@ -82,10 +82,10 @@ internal unsafe class Program
         gl.ClearColor(0.0f, 0.0f, 0.2f, 1f);
 
         Object3D cube = new Box(gl);
-        Object3D plane = new Plane(gl);
+        Object3D plane = new Plane(gl, 5, 5, 5);
 
         cube.model = Mat4.Translation(0, 0, -3);
-        plane.model = Mat4.Translation(0, 0, -3);
+        plane.model = Mat4.Translation(0, -0.6f, -3);
 
         gl.LineWidth(5);
         gl.PointSize(5);
@@ -112,6 +112,7 @@ internal unsafe class Program
             cube.model = Mat4.Translation(0, 0, -3) * Mat4.RotationY(t);
 
             cube.Draw(gl, projection, view);
+            cube.DrawWireframe(gl, projection, view);
             plane.Draw(gl, projection, view);
 
             glfw.SwapBuffers(window);
