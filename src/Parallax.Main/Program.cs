@@ -83,9 +83,11 @@ internal unsafe class Program
 
         Object3D cube = new Box(gl);
         Object3D plane = new Plane(gl, 8, 8, 8);
+        Object3D sphere = new Sphere(gl);
 
         cube.model = Mat4.Translation(0, 0, -3);
         plane.model = Mat4.Translation(0, -1.1f, -3);
+        sphere.model = Mat4.Translation(0, 4.0f, -3);
 
         gl.LineWidth(5);
         gl.PointSize(5);
@@ -118,6 +120,10 @@ internal unsafe class Program
             plane.Draw(gl, projection, view);
             plane.DrawWireframe(gl, projection, view);
             plane.DrawNormals(gl, projection, view);
+
+            sphere.Draw(gl, projection, view);
+            sphere.DrawWireframe(gl, projection, view);
+            // sphere.DrawNormals(gl, projection, view);
 
             glfw.SwapBuffers(window);
         }
@@ -194,34 +200,6 @@ internal unsafe class Program
             camPosition += worldUp * step;
         if (glfw.GetKey(window, Keys.ControlLeft) == (int)InputAction.Press)
             camPosition -= worldUp * step;
-    }
-
-    // --------------------------------------------------------------------------------
-    // shapes
-    // --------------------------------------------------------------------------------
-
-    private float[] GetSphereVertices(float radius)
-    {
-        List<float> sphereVertices = [];
-
-        for (float i = -radius; i <= radius; i += 0.01f)
-            for (float a = 0.0f; a < 360; a += 10)
-            {
-                // its a right triangle:
-                // our current height is the opposite
-                // hypothenuse is the radius
-                // WE NEED THE ADJACENT... which will be our radius at this height
-                float adjacent = MathF.Sqrt(radius*radius - i*i);
-
-                sphereVertices.Add(adjacent * MathF.Cos(a * MathF.PI / 180.0f));
-                sphereVertices.Add(i); // height at this point
-                sphereVertices.Add(adjacent * MathF.Sin(a * MathF.PI / 180.0f));
-                sphereVertices.Add(0.5f);
-                sphereVertices.Add(0.5f);
-                sphereVertices.Add(0.5f);
-            }
-
-        return sphereVertices.ToArray();
     }
 
     // --------------------------------------------------------------------------------
