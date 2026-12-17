@@ -9,21 +9,39 @@ namespace Parallax;
 
 internal sealed unsafe class Sphere : Object3D
 {
-    public Sphere(GL gl, float radius = 2.0f, float resAngle = 10.0f, float resHeight = 0.5f) : base(gl)
+    public Sphere(GL gl, float radius = 2.0f, float resAngle = 10.0f, float resHeight = 0.5f, Vec3? color = null) : base(gl)
     {
         List<float> sphereVertices = [];
 
         void AddSpherePoint(float radius, float height, float angle)
         {
-            sphereVertices.Add(radius * MathF.Cos(angle * MathF.PI / 180.0f));
-            sphereVertices.Add(height); // height at this point
-            sphereVertices.Add(radius * MathF.Sin(angle * MathF.PI / 180.0f));
-            sphereVertices.Add(0.5f);
-            sphereVertices.Add(0.5f);
-            sphereVertices.Add(0.5f);
-            sphereVertices.Add(1.0f);
-            sphereVertices.Add(0.0f);
-            sphereVertices.Add(0.0f);
+            // used for normals too
+            float x = radius * MathF.Cos(angle * MathF.PI / 180.0f);
+            float y = height;
+            float z = radius * MathF.Sin(angle * MathF.PI / 180.0f);
+
+            // position
+            sphereVertices.Add(x);
+            sphereVertices.Add(y);
+            sphereVertices.Add(z);
+
+            if (color is not null && color is Vec3 c)
+            {
+                sphereVertices.Add(c.X);
+                sphereVertices.Add(c.Y);
+                sphereVertices.Add(c.Z);
+            }
+            else
+            {
+                sphereVertices.Add(x);
+                sphereVertices.Add(y);
+                sphereVertices.Add(z);
+            }
+
+            // normals
+            sphereVertices.Add(x / radius);
+            sphereVertices.Add(y / radius);
+            sphereVertices.Add(z / radius);
         }
 
         for (float H = -radius; H <= radius; H += resHeight)

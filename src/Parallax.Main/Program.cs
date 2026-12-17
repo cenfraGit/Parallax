@@ -83,7 +83,8 @@ internal unsafe class Program
 
         Object3D cube = new Box(gl);
         Object3D plane = new Plane(gl, 8, 8, 8);
-        Object3D sphere = new Sphere(gl);
+        // Object3D sphere = new Sphere(gl, 5, 10f, 1f, new Vec3(0.5f, 0.0f, 0.0f));
+        Object3D sphere = new Sphere(gl, 2);
 
         cube.model = Mat4.Translation(0, 0, -3);
         plane.model = Mat4.Translation(0, -1.1f, -3);
@@ -123,7 +124,7 @@ internal unsafe class Program
 
             sphere.Draw(gl, projection, view);
             sphere.DrawWireframe(gl, projection, view);
-            // sphere.DrawNormals(gl, projection, view);
+            sphere.DrawNormals(gl, projection, view);
 
             glfw.SwapBuffers(window);
         }
