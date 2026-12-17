@@ -27,6 +27,9 @@ internal unsafe class Program
 
     double lastX = 0.0f;
     double lastY = 0.0f;
+    const float defaultSpeed = 1.0f;
+    const float sensitivity = 0.1f;
+    double lastTime;
 
     Vec3 camPosition = new Vec3(0f, 0f, 0f);
     float camYaw = 0.0f;
@@ -85,30 +88,13 @@ internal unsafe class Program
         gl.PointSize(5);
         gl.Enable(EnableCap.DepthTest);
 
-        double lastTime = glfw.GetTime();
-        float defaultSpeed = 1.0f;
-        float sensitivity = 0.1f;
+        lastTime = glfw.GetTime();
 
         // loop
         while (!glfw.WindowShouldClose(window))
         {
             glfw.PollEvents();
-
-            double now = glfw.GetTime();
-            float dt = (float)(now - lastTime);
-            lastTime = now;
-
-            if (holdingMouse)
-            {
-                glfw.GetCursorPos(window, out double mx, out double my);
-                float dx = (float)(mx - lastX);
-                float dy = (float)(my - lastY);
-                lastX = mx;
-                lastY = my;
-                camYaw -= dx * sensitivity;
-                camPitch -= dy * sensitivity;
-                camPitch = Math.Clamp(camPitch, -89.0f, 89.0f);
-            }
+            UpdateCamera();
 
             gl.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
 
@@ -125,25 +111,6 @@ internal unsafe class Program
             Vec3 camForward = GetCameraForward();
             Vec3 worldUp = new Vec3(0f, 1f, 0f);
             Vec3 right = Vec3.Normalize(Vec3.Cross(camForward, worldUp));
-
-            // first update cam stuff, then build view matrix
-
-            // speed multiplier
-            float speed = (glfw.GetKey(window, Keys.ShiftLeft) == (int)InputAction.Press) ? defaultSpeed * 2 : defaultSpeed;
-
-            float step = speed * dt;
-            if (glfw.GetKey(window, Keys.W) == (int)InputAction.Press)
-                camPosition += camForward * step;
-            if (glfw.GetKey(window, Keys.S) == (int)InputAction.Press)
-                camPosition -= camForward * step;
-            if (glfw.GetKey(window, Keys.A) == (int)InputAction.Press)
-                camPosition -= right * step;
-            if (glfw.GetKey(window, Keys.D) == (int)InputAction.Press)
-                camPosition += right * step;
-            if (glfw.GetKey(window, Keys.Space) == (int)InputAction.Press)
-                camPosition += worldUp * step;
-            if (glfw.GetKey(window, Keys.ControlLeft) == (int)InputAction.Press)
-                camPosition -= worldUp * step;
 
             Mat4 view = Mat4.LookAt(camPosition, camPosition + camForward, new Vec3(0f, 1f, 0f));
 
@@ -196,6 +163,47 @@ internal unsafe class Program
             glfw.SetInputMode(window, CursorStateAttribute.Cursor, CursorModeValue.CursorNormal);
             holdingMouse = false;
         }
+    }
+
+    // call after polling events
+    private void UpdateCamera()
+    {
+        double now = glfw.GetTime();
+        float dt = (float)(now - lastTime);
+        lastTime = now;
+
+        if (holdingMouse)
+        {
+            glfw.GetCursorPos(window, out double mx, out double my);
+            float dx = (float)(mx - lastX);
+            float dy = (float)(my - lastY);
+            lastX = mx;
+            lastY = my;
+            camYaw -= dx * sensitivity;
+            camPitch -= dy * sensitivity;
+            camPitch = Math.Clamp(camPitch, -89.0f, 89.0f);
+        }
+
+        // speed multiplier
+        float speed = (glfw.GetKey(window, Keys.ShiftLeft) == (int)InputAction.Press) ? defaultSpeed * 2 : defaultSpeed;
+
+        Vec3 camForward = GetCameraForward();
+        Vec3 worldUp = new Vec3(0f, 1f, 0f);
+        Vec3 right = Vec3.Normalize(Vec3.Cross(camForward, worldUp));
+
+        float step = speed * dt;
+        if (glfw.GetKey(window, Keys.W) == (int)InputAction.Press)
+            camPosition += camForward * step;
+        if (glfw.GetKey(window, Keys.S) == (int)InputAction.Press)
+            camPosition -= camForward * step;
+        if (glfw.GetKey(window, Keys.A) == (int)InputAction.Press)
+            camPosition -= right * step;
+        if (glfw.GetKey(window, Keys.D) == (int)InputAction.Press)
+            camPosition += right * step;
+        if (glfw.GetKey(window, Keys.Space) == (int)InputAction.Press)
+            camPosition += worldUp * step;
+        if (glfw.GetKey(window, Keys.ControlLeft) == (int)InputAction.Press)
+            camPosition -= worldUp * step;
     }
 
     // --------------------------------------------------------------------------------
