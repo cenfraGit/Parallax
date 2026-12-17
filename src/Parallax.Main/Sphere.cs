@@ -13,110 +13,54 @@ internal sealed unsafe class Sphere : Object3D
     {
         List<float> sphereVertices = [];
 
-        // for (float i = -radius; i <= radius; i += 0.01f)
-        //     for (float a = 0.0f; a < 360; a += res)
-        //     {
-        //         // its a right triangle:
-        //         // our current height is the opposite
-        //         // hypothenuse is the radius
-        //         // WE NEED THE ADJACENT... which will be our radius at this height
-        //         float adjacent = MathF.Sqrt(radius*radius - i*i);
+        void AddSpherePoint(float radius, float height, float angle)
+        {
+            sphereVertices.Add(radius * MathF.Cos(angle * MathF.PI / 180.0f));
+            sphereVertices.Add(height); // height at this point
+            sphereVertices.Add(radius * MathF.Sin(angle * MathF.PI / 180.0f));
+            sphereVertices.Add(0.5f);
+            sphereVertices.Add(0.5f);
+            sphereVertices.Add(0.5f);
+            sphereVertices.Add(1.0f);
+            sphereVertices.Add(0.0f);
+            sphereVertices.Add(0.0f);
+        }
 
-        //         sphereVertices.Add(adjacent * MathF.Cos(a * MathF.PI / 180.0f));
-        //         sphereVertices.Add(i); // height at this point
-        //         sphereVertices.Add(adjacent * MathF.Sin(a * MathF.PI / 180.0f));
-        //         sphereVertices.Add(0.5f);
-        //         sphereVertices.Add(0.5f);
-        //         sphereVertices.Add(0.5f);
-        //         sphereVertices.Add(1.0f);
-        //         sphereVertices.Add(0.0f);
-        //         sphereVertices.Add(0.0f);
-        //     }
-
-        // need to create ccw triangles
-        for (float i = -radius; i <= radius; i += resHeight)
-            for (float a = 0.0f; a < 360; a += resAngle)
+        for (float H = -radius; H <= radius; H += resHeight)
+            for (float A = 0.0f; A < 360; A += resAngle)
             {
                 // its a right triangle:
                 // our current height is the opposite
                 // hypothenuse is the radius
                 // WE NEED THE ADJACENT... which will be our radius at this height
-                float adjacent = MathF.Sqrt(radius*radius - i*i);
+                float currentRadius = MathF.Sqrt(radius*radius - H*H);
 
-                // this is our point
-                sphereVertices.Add(adjacent * MathF.Cos(a * MathF.PI / 180.0f));
-                sphereVertices.Add(i); // height at this point
-                sphereVertices.Add(adjacent * MathF.Sin(a * MathF.PI / 180.0f));
-                sphereVertices.Add(0.5f);
-                sphereVertices.Add(0.5f);
-                sphereVertices.Add(0.5f);
-                sphereVertices.Add(1.0f);
-                sphereVertices.Add(0.0f);
-                sphereVertices.Add(0.0f);
+                // need to create ccw triangles. the plan is to create
+                // two triangles (quad) per set of 4 sphere vertices.
+                // so we need next height, next angle, and radius above
+                float nextH = H + resHeight;
+                float nextA = A + resAngle;
+                float nextRadius = MathF.Sqrt(radius*radius - nextH*nextH);
 
-                float newI = i + resHeight;
-                float newA = a + resAngle;
+                // we'll add our current point
+                AddSpherePoint(currentRadius, H, A);
 
-                float adjacent2 = MathF.Sqrt(radius*radius - newI*newI);
+                // then the same angle, but increased height
+                AddSpherePoint(nextRadius, nextH, A);
 
-                // first we'll render at same angle, but increased height
-                sphereVertices.Add(adjacent2 * MathF.Cos(a * MathF.PI / 180.0f));
-                sphereVertices.Add(newI);
-                sphereVertices.Add(adjacent2 * MathF.Sin(a * MathF.PI / 180.0f));
-                sphereVertices.Add(0.5f);
-                sphereVertices.Add(0.0f);
-                sphereVertices.Add(0.0f);
-                sphereVertices.Add(1.0f);
-                sphereVertices.Add(0.0f);
-                sphereVertices.Add(0.0f);
+                // then, og height, but increased angle
+                AddSpherePoint(currentRadius, H, nextA);
 
-                // then we render og height, but increased angle
+                // then start again at same angle, increased height
+                AddSpherePoint(nextRadius, nextH, A);
 
-                sphereVertices.Add(adjacent * MathF.Cos(newA * MathF.PI / 180.0f));
-                sphereVertices.Add(i); // height at this point
-                sphereVertices.Add(adjacent * MathF.Sin(newA * MathF.PI / 180.0f));
-                sphereVertices.Add(0.5f);
-                sphereVertices.Add(0.0f);
-                sphereVertices.Add(0.0f);
-                sphereVertices.Add(1.0f);
-                sphereVertices.Add(0.0f);
-                sphereVertices.Add(0.0f);
+                // then, increased height, and new angle
+                AddSpherePoint(nextRadius, nextH, nextA);
 
-                // then another triangle. starting at og angle, new height
+                // then og height, but increased angle
+                AddSpherePoint(currentRadius, H, nextA);
 
-                sphereVertices.Add(adjacent2 * MathF.Cos(a * MathF.PI / 180.0f));
-                sphereVertices.Add(newI);
-                sphereVertices.Add(adjacent2 * MathF.Sin(a * MathF.PI / 180.0f));
-                sphereVertices.Add(0.5f);
-                sphereVertices.Add(0.0f);
-                sphereVertices.Add(0.0f);
-                sphereVertices.Add(1.0f);
-                sphereVertices.Add(0.0f);
-                sphereVertices.Add(0.0f);
-
-                // new height, new angle
-                sphereVertices.Add(adjacent2 * MathF.Cos(newA * MathF.PI / 180.0f));
-                sphereVertices.Add(newI);
-                sphereVertices.Add(adjacent2 * MathF.Sin(newA * MathF.PI / 180.0f));
-                sphereVertices.Add(0.5f);
-                sphereVertices.Add(0.0f);
-                sphereVertices.Add(0.0f);
-                sphereVertices.Add(1.0f);
-                sphereVertices.Add(0.0f);
-                sphereVertices.Add(0.0f);
-
-                // og height, new a
-
-                sphereVertices.Add(adjacent * MathF.Cos(newA * MathF.PI / 180.0f));
-                sphereVertices.Add(i);
-                sphereVertices.Add(adjacent * MathF.Sin(newA * MathF.PI / 180.0f));
-                sphereVertices.Add(0.5f);
-                sphereVertices.Add(0.0f);
-                sphereVertices.Add(0.0f);
-                sphereVertices.Add(1.0f);
-                sphereVertices.Add(0.0f);
-                sphereVertices.Add(0.0f);
-
+                // you know these ho came to see me ball!
             }
 
         float[] vertices = sphereVertices.ToArray();
