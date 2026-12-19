@@ -92,29 +92,24 @@ internal unsafe class Program
         plane.model = Mat4.Translation(0, 0.0f, -0);
         sphere.model = Mat4.Translation(0, 15.0f, -3);
 
+        float xbuildings = 14;
+        float zbuildings = 14;
 
-        float xbuildings = 10;
-        float zbuildings = 10;
-
-        float spaceBetween = 0.1f;
+        float spaceBetween = 0.2f;
 
         float buildingWidth = (planeSize - spaceBetween - (xbuildings * spaceBetween)) / xbuildings;
         float buildingDepth = (planeSize - spaceBetween - (zbuildings * spaceBetween)) / zbuildings;
-
-        Console.WriteLine($"width {buildingWidth} depth {buildingDepth}");
 
         List<Object3D> buildings = [];
         for (int x = 0; x < xbuildings; x++)
         {
             for (int z = 0; z < zbuildings; z++)
             {
-                float height = Random.Shared.NextSingle() * 5.0f;
-                Object3D building = new Box(gl, buildingWidth/2, height, buildingDepth/2); // dimensions is fucked up
-                // shift by half of plane, then add initial space, then how many spaces from past buildings
-                // but, also shift by half of box
-                building.model = Mat4.Translation((-planeSize/2) + spaceBetween + (x * spaceBetween) + (buildingWidth/2) + (x * buildingWidth),
-                                                  height,
-                                                  (-planeSize/2) + spaceBetween + (z * spaceBetween) + (buildingDepth/2) + (z * buildingDepth));
+                float height = Random.Shared.NextSingle() * 10.0f;
+                Object3D building = new Box(gl, buildingWidth, height, buildingDepth);
+                building.model = Mat4.Translation(-planeSize/2 + buildingWidth/2 + (x * spaceBetween) + spaceBetween + (x * buildingWidth),
+                                                  height/2,
+                                                  -planeSize/2 + buildingDepth/2 + (z * spaceBetween) + spaceBetween + (z * buildingDepth));
                 buildings.Add(building);
             }
         }

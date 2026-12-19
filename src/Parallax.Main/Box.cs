@@ -14,52 +14,52 @@ internal sealed unsafe class Box : Object3D
         float[] vertices =
         {
                 // +z face
-                -lx, -ly,  lz,  1f, 0f, 0f, 0.0f, 0.0f, 1.0f,
-                lx, -ly,  lz,  1f, 0f, 0f, 0.0f, 0.0f, 1.0f,
-                lx,  ly,  lz,  1f, 0f, 0f, 0.0f, 0.0f, 1.0f,
-                lx,  ly,  lz,  1f, 0f, 0f, 0.0f, 0.0f, 1.0f,
-                -lx,  ly,  lz,  1f, 0f, 0f, 0.0f, 0.0f, 1.0f,
-                -lx, -ly,  lz,  1f, 0f, 0f, 0.0f, 0.0f, 1.0f,
+                -lx/2, -ly/2,  lz/2,  1f, 0f, 0f, 0.0f, 0.0f, 1.0f,
+                lx/2, -ly/2,  lz/2,  1f, 0f, 0f, 0.0f, 0.0f, 1.0f,
+                lx/2,  ly/2,  lz/2,  1f, 0f, 0f, 0.0f, 0.0f, 1.0f,
+                lx/2,  ly/2,  lz/2,  1f, 0f, 0f, 0.0f, 0.0f, 1.0f,
+                -lx/2,  ly/2,  lz/2,  1f, 0f, 0f, 0.0f, 0.0f, 1.0f,
+                -lx/2, -ly/2,  lz/2,  1f, 0f, 0f, 0.0f, 0.0f, 1.0f,
 
                 // -z face
-                lx, -ly, -lz,  0f, 1f, 0f, 0.0f, 0.0f, -1.0f,
-                -lx, -ly, -lz,  0f, 1f, 0f, 0.0f, 0.0f, -1.0f,
-                -lx,  ly, -lz,  0f, 1f, 0f, 0.0f, 0.0f, -1.0f,
-                -lx,  ly, -lz,  0f, 1f, 0f, 0.0f, 0.0f, -1.0f,
-                lx,  ly, -lz,  0f, 1f, 0f, 0.0f, 0.0f, -1.0f,
-                lx, -ly, -lz,  0f, 1f, 0f, 0.0f, 0.0f, -1.0f,
+                lx/2, -ly/2, -lz/2,  0f, 1f, 0f, 0.0f, 0.0f, -1.0f,
+                -lx/2, -ly/2, -lz/2,  0f, 1f, 0f, 0.0f, 0.0f, -1.0f,
+                -lx/2,  ly/2, -lz/2,  0f, 1f, 0f, 0.0f, 0.0f, -1.0f,
+                -lx/2,  ly/2, -lz/2,  0f, 1f, 0f, 0.0f, 0.0f, -1.0f,
+                lx/2,  ly/2, -lz/2,  0f, 1f, 0f, 0.0f, 0.0f, -1.0f,
+                lx/2, -ly/2, -lz/2,  0f, 1f, 0f, 0.0f, 0.0f, -1.0f,
 
                 // +x face
-                lx, -ly,  lz,  0f, 0f, 1f, 1.0f, 0.0f, 0.0f,
-                lx, -ly, -lz,  0f, 0f, 1f, 1.0f, 0.0f, 0.0f,
-                lx,  ly, -lz,  0f, 0f, 1f, 1.0f, 0.0f, 0.0f,
-                lx,  ly, -lz,  0f, 0f, 1f, 1.0f, 0.0f, 0.0f,
-                lx,  ly,  lz,  0f, 0f, 1f, 1.0f, 0.0f, 0.0f,
-                lx, -ly,  lz,  0f, 0f, 1f, 1.0f, 0.0f, 0.0f,
+                lx/2, -ly/2,  lz/2,  0f, 0f, 1f, 1.0f, 0.0f, 0.0f,
+                lx/2, -ly/2, -lz/2,  0f, 0f, 1f, 1.0f, 0.0f, 0.0f,
+                lx/2,  ly/2, -lz/2,  0f, 0f, 1f, 1.0f, 0.0f, 0.0f,
+                lx/2,  ly/2, -lz/2,  0f, 0f, 1f, 1.0f, 0.0f, 0.0f,
+                lx/2,  ly/2,  lz/2,  0f, 0f, 1f, 1.0f, 0.0f, 0.0f,
+                lx/2, -ly/2,  lz/2,  0f, 0f, 1f, 1.0f, 0.0f, 0.0f,
 
                 // -x face
-                -lx, -ly, -lz,  1f, 1f, 0f, -1.0f, 0.0f, 0.0f,
-                -lx, -ly,  lz,  1f, 1f, 0f, -1.0f, 0.0f, 0.0f,
-                -lx,  ly,  lz,  1f, 1f, 0f, -1.0f, 0.0f, 0.0f,
-                -lx,  ly,  lz,  1f, 1f, 0f, -1.0f, 0.0f, 0.0f,
-                -lx,  ly, -lz,  1f, 1f, 0f, -1.0f, 0.0f, 0.0f,
-                -lx, -ly, -lz,  1f, 1f, 0f, -1.0f, 0.0f, 0.0f,
+                -lx/2, -ly/2, -lz/2,  1f, 1f, 0f, -1.0f, 0.0f, 0.0f,
+                -lx/2, -ly/2,  lz/2,  1f, 1f, 0f, -1.0f, 0.0f, 0.0f,
+                -lx/2,  ly/2,  lz/2,  1f, 1f, 0f, -1.0f, 0.0f, 0.0f,
+                -lx/2,  ly/2,  lz/2,  1f, 1f, 0f, -1.0f, 0.0f, 0.0f,
+                -lx/2,  ly/2, -lz/2,  1f, 1f, 0f, -1.0f, 0.0f, 0.0f,
+                -lx/2, -ly/2, -lz/2,  1f, 1f, 0f, -1.0f, 0.0f, 0.0f,
 
                 // +y face
-                -lx,  ly,  lz,  0f, 1f, 1f, 0.0f, 1.0f, 0.0f,
-                lx,  ly,  lz,  0f, 1f, 1f, 0.0f, 1.0f, 0.0f,
-                lx,  ly, -lz,  0f, 1f, 1f, 0.0f, 1.0f, 0.0f,
-                lx,  ly, -lz,  0f, 1f, 1f, 0.0f, 1.0f, 0.0f,
-                -lx,  ly, -lz,  0f, 1f, 1f, 0.0f, 1.0f, 0.0f,
-                -lx,  ly,  lz,  0f, 1f, 1f, 0.0f, 1.0f, 0.0f,
+                -lx/2,  ly/2,  lz/2,  0f, 1f, 1f, 0.0f, 1.0f, 0.0f,
+                lx/2,  ly/2,  lz/2,  0f, 1f, 1f, 0.0f, 1.0f, 0.0f,
+                lx/2,  ly/2, -lz/2,  0f, 1f, 1f, 0.0f, 1.0f, 0.0f,
+                lx/2,  ly/2, -lz/2,  0f, 1f, 1f, 0.0f, 1.0f, 0.0f,
+                -lx/2,  ly/2, -lz/2,  0f, 1f, 1f, 0.0f, 1.0f, 0.0f,
+                -lx/2,  ly/2,  lz/2,  0f, 1f, 1f, 0.0f, 1.0f, 0.0f,
 
                 // -y face
-                -lx, -ly, -lz,  1f, 0f, 1f, 0.0f, -1.0f, 0.0f,
-                lx, -ly, -lz,  1f, 0f, 1f, 0.0f, -1.0f, 0.0f,
-                lx, -ly,  lz,  1f, 0f, 1f, 0.0f, -1.0f, 0.0f,
-                lx, -ly,  lz,  1f, 0f, 1f, 0.0f, -1.0f, 0.0f,
-                -lx, -ly,  lz,  1f, 0f, 1f, 0.0f, -1.0f, 0.0f,
-                -lx, -ly, -lz,  1f, 0f, 1f, 0.0f, -1.0f, 0.0f
+                -lx/2, -ly/2, -lz/2,  1f, 0f, 1f, 0.0f, -1.0f, 0.0f,
+                lx/2, -ly/2, -lz/2,  1f, 0f, 1f, 0.0f, -1.0f, 0.0f,
+                lx/2, -ly/2,  lz/2,  1f, 0f, 1f, 0.0f, -1.0f, 0.0f,
+                lx/2, -ly/2,  lz/2,  1f, 0f, 1f, 0.0f, -1.0f, 0.0f,
+                -lx/2, -ly/2,  lz/2,  1f, 0f, 1f, 0.0f, -1.0f, 0.0f,
+                -lx/2, -ly/2, -lz/2,  1f, 0f, 1f, 0.0f, -1.0f, 0.0f
         };
 
         gl.GenVertexArrays(1, out vao);
