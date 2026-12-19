@@ -81,14 +81,44 @@ internal unsafe class Program
 
         gl.ClearColor(0.0f, 0.0f, 0.2f, 1f);
 
-        Object3D cube = new Box(gl);
-        Object3D plane = new Plane(gl, 8, 8, 8);
-        // Object3D sphere = new Sphere(gl, 5, 10f, 1f, new Vec3(0.5f, 0.0f, 0.0f));
-        Object3D sphere = new Sphere(gl, 2, 10, 0.05f);
+        float planeSize = 10.0f;
 
-        cube.model = Mat4.Translation(0, 0, -3);
-        plane.model = Mat4.Translation(0, -1.1f, -3);
-        sphere.model = Mat4.Translation(0, 4.0f, -3);
+        // Object3D cube = new Box(gl);
+        Object3D plane = new Plane(gl, planeSize, planeSize, planeSize);
+        Object3D sphere = new Sphere(gl, 5, 10f, 1f, new Vec3(0.5f, 0.0f, 0.0f));
+        // Object3D sphere = new Sphere(gl, 2, 10, 0.05f);
+
+        // cube.model = Mat4.Translation(0, 0, -3);
+        plane.model = Mat4.Translation(0, 0.0f, -0);
+        sphere.model = Mat4.Translation(0, 15.0f, -3);
+
+
+        float xbuildings = 10;
+        float zbuildings = 10;
+
+        float spaceBetween = 0.1f;
+
+        float buildingWidth = (planeSize - spaceBetween - (xbuildings * spaceBetween)) / xbuildings;
+        float buildingDepth = (planeSize - spaceBetween - (zbuildings * spaceBetween)) / zbuildings;
+
+        Console.WriteLine($"width {buildingWidth} depth {buildingDepth}");
+
+        List<Object3D> buildings = [];
+        for (int x = 0; x < xbuildings; x++)
+        {
+            for (int z = 0; z < zbuildings; z++)
+            {
+                float height = Random.Shared.NextSingle() * 5.0f;
+                Object3D building = new Box(gl, buildingWidth/2, height, buildingDepth/2); // dimensions is fucked up
+                // shift by half of plane, then add initial space, then how many spaces from past buildings
+                // but, also shift by half of box
+                building.model = Mat4.Translation((-planeSize/2) + spaceBetween + (x * spaceBetween) + (buildingWidth/2) + (x * buildingWidth),
+                                                  height,
+                                                  (-planeSize/2) + spaceBetween + (z * spaceBetween) + (buildingDepth/2) + (z * buildingDepth));
+                buildings.Add(building);
+            }
+        }
+
 
         gl.LineWidth(5);
         gl.PointSize(5);
@@ -114,9 +144,9 @@ internal unsafe class Program
             float t = (float)glfw.GetTime();
             // cube.model = Mat4.Translation(0, 0, -3) * Mat4.RotationY(t);
 
-            cube.Draw(gl, projection, view);
-            cube.DrawWireframe(gl, projection, view);
-            cube.DrawNormals(gl, projection, view);
+            // cube.Draw(gl, projection, view);
+            // cube.DrawWireframe(gl, projection, view);
+            // cube.DrawNormals(gl, projection, view);
 
             plane.Draw(gl, projection, view);
             plane.DrawWireframe(gl, projection, view);
@@ -125,6 +155,13 @@ internal unsafe class Program
             sphere.Draw(gl, projection, view);
             sphere.DrawWireframe(gl, projection, view);
             sphere.DrawNormals(gl, projection, view);
+
+            foreach (var b in buildings)
+            {
+                b.Draw(gl, projection, view);
+                // b.DrawWireframe(gl, projection, view);
+                // b.DrawNormals(gl, projection, view);
+            }
 
             glfw.SwapBuffers(window);
         }
