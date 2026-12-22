@@ -9,7 +9,7 @@ using Silk.NET.OpenGL;
 
 namespace Parallax;
 
-public class Camera
+public class Camera : Object3D
 {
     public Vec3 position = new Vec3(0f, 0f, 0f);
     public float yaw = 0.0f;

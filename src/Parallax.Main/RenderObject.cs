@@ -7,7 +7,7 @@ using Silk.NET.OpenGL;
 
 namespace Parallax;
 
-internal abstract unsafe class RenderObject
+internal abstract unsafe class RenderObject : Object3D
 {
     public uint vao;
     public uint vbo;
@@ -20,8 +20,6 @@ internal abstract unsafe class RenderObject
     public UniformLocs DefaultLocs;
     public UniformLocs WireframeLocs;
     public UniformLocs NormalsLocs;
-
-    public Mat4 model = Mat4.Identity();
 
     internal RenderObject(GL gl)
     {
