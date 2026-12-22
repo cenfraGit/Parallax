@@ -56,16 +56,16 @@ internal unsafe class Program : GlfwWindow
 
     public override void UpdateFrame()
     {
-        UpdateCamera();
-
         gl.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
 
-        Vec3 camForward = GetCameraForward();
+        UpdateCamera();
+
+        Vec3 camForward = cam.GetCameraForward();
         Vec3 worldUp = new Vec3(0f, 1f, 0f);
         Vec3 right = Vec3.Normalize(Vec3.Cross(camForward, worldUp));
 
-        Mat4 view = Mat4.LookAt(camPosition, camPosition + camForward, new Vec3(0f, 1f, 0f));
-        Mat4 projection = Mat4.Perspective(MathF.PI / 2.0f, screenWidth / (float)screenHeight, 0.1f, 100.0f);
+        Mat4 view = Mat4.LookAt(cam.position, cam.position + camForward, new Vec3(0f, 1f, 0f));
+        Mat4 projection = GetPerspective();
 
         float t = (float)glfw.GetTime();
 
