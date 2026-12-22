@@ -35,7 +35,6 @@ internal unsafe abstract class GlfwWindow
         glfw.WindowHint(WindowHintInt.ContextVersionMajor, 3);
         glfw.WindowHint(WindowHintInt.ContextVersionMinor, 3);
         glfw.WindowHint(WindowHintOpenGlProfile.OpenGlProfile, OpenGlProfile.Core);
-        //glfw.WindowHint(WindowHintBool.Visible, false);
 
         window = glfw.CreateWindow(800, 600, "Parallax", null, null);
         glfw.MakeContextCurrent(window);
@@ -91,6 +90,7 @@ internal unsafe abstract class GlfwWindow
     {
         screenWidth = (uint)width;
         screenHeight = (uint)height;
+        cam.perspective = Mat4.Perspective(MathF.PI / 2.0f, screenWidth / (float)screenHeight, 0.1f, 100.0f);
         gl.Viewport(0, 0, (uint)width, (uint)height);
     }
 
@@ -108,11 +108,6 @@ internal unsafe abstract class GlfwWindow
             glfw.SetInputMode(window, CursorStateAttribute.Cursor, CursorModeValue.CursorNormal);
             holdingMouse = false;
         }
-    }
-
-    protected Mat4 GetPerspective()
-    {
-        return Mat4.Perspective(MathF.PI / 2.0f, screenWidth / (float)screenHeight, 0.1f, 100.0f);
     }
 
     protected void UpdateCamera()
