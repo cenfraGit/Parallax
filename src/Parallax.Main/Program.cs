@@ -69,6 +69,7 @@ internal unsafe class Program : GlfwWindow
         sphere.Draw();
         sphere.DrawWireframe();
         sphere.DrawNormals();
+        sphere.DrawAxes();
 
         foreach (var b in buildings)
         {

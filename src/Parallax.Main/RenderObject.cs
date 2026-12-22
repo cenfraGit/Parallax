@@ -19,6 +19,8 @@ internal abstract unsafe class RenderObject : Object3D
     public uint programNormals;
     public uint vertexAmount;
 
+    uint vaoAxes;
+
     public struct UniformLocs { public int Projection, View, Model; }
     public UniformLocs DefaultLocs;
     public UniformLocs WireframeLocs;
@@ -110,6 +112,34 @@ internal abstract unsafe class RenderObject : Object3D
             View = gl.GetUniformLocation(programNormals, "uView"),
             Model = gl.GetUniformLocation(programNormals, "uModel")
         };
+
+        // ---------------------------------------------------- local axes
+
+        // gl.GenVertexArrays(1, &vaoAxes);
+        vaoAxes = gl.GenVertexArrays(1);
+        gl.BindVertexArray(vaoAxes);
+
+        uint vboAxes;
+        gl.GenBuffers(1, &vboAxes);
+        gl.BindBuffer(BufferTargetARB.ArrayBuffer, vboAxes);
+
+        // vertex: position, color (normals ignored, using same default shader skipping layout=2)
+        float[] axespoints = {
+            0, 0, 0, 1, 0, 0,
+            1, 0, 0, 1, 0, 0,
+            0, 0, 0, 0, 1, 0,
+            0, 1, 0, 0, 1, 0,
+            0, 0, 0, 0, 0, 1,
+            0, 0, 1, 0, 0, 1
+        };
+
+        gl.BufferData(BufferTargetARB.ArrayBuffer, (uint)(sizeof(float) * axespoints.Length), axespoints, BufferUsageARB.StaticDraw);
+
+        uint stride = 6 * sizeof(float);
+        gl.VertexAttribPointer(0, 3, GLEnum.Float, false, stride, (void*)0);
+        gl.VertexAttribPointer(1, 3, GLEnum.Float, false, stride, (void*)(3 * sizeof(float)));
+        gl.EnableVertexAttribArray(0);
+        gl.EnableVertexAttribArray(1);
     }
 
     public unsafe void SetRenderUniforms(UniformLocs locs, Mat4 projection, Mat4 view)
@@ -150,16 +180,21 @@ internal abstract unsafe class RenderObject : Object3D
 
         gl.BindVertexArray(vao);
         gl.DrawArrays(GLEnum.Points, 0, (uint)vertexAmount);
+    }
 
-        // gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Line);
-        // gl.Disable(EnableCap.CullFace);
-        // gl.Disable(EnableCap.DepthTest);
-        // gl.BindVertexArray(vao);
-        // gl.DrawArrays(GLEnum.Triangles, 0, (uint)vertexAmount);
+    public void DrawAxes(float lineWidth = 1f)
+    {
+        gl.UseProgram(program);
+        SetRenderUniforms(DefaultLocs, cam.projection, cam.view);
 
-        // for next calls
-        // gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Fill);
-        // gl.Enable(EnableCap.CullFace);
-        // gl.Enable(EnableCap.DepthTest);
+        gl.LineWidth(lineWidth);
+        gl.Disable(EnableCap.CullFace);
+        gl.Disable(EnableCap.DepthTest);
+
+        gl.BindVertexArray(vaoAxes);
+        gl.DrawArrays(GLEnum.Lines, 0, (uint)6);
+
+        gl.Enable(EnableCap.CullFace);
+        gl.Enable(EnableCap.DepthTest);
     }
 }
