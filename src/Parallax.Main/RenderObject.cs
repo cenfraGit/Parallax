@@ -1,5 +1,5 @@
 // --------------------------------------------------------------------------------
-// Object3D.cs
+// RenderObject.cs
 // holds important data for rendering
 // --------------------------------------------------------------------------------
 
@@ -7,7 +7,7 @@ using Silk.NET.OpenGL;
 
 namespace Parallax;
 
-internal abstract unsafe class Object3D
+internal abstract unsafe class RenderObject
 {
     public uint vao;
     public uint vbo;
@@ -23,7 +23,7 @@ internal abstract unsafe class Object3D
 
     public Mat4 model = Mat4.Identity();
 
-    internal Object3D(GL gl)
+    internal RenderObject(GL gl)
     {
         // ---------------------------------------------------- default shaders
 

@@ -7,7 +7,7 @@ using Silk.NET.OpenGL;
 
 namespace Parallax;
 
-internal sealed unsafe class Box : Object3D
+internal sealed unsafe class Box : RenderObject
 {
     public Box(GL gl, float lx = 1.0f, float ly = 1.0f, float lz = 1.0f) : base(gl)
     {

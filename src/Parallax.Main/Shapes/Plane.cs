@@ -7,7 +7,7 @@ using Silk.NET.OpenGL;
 
 namespace Parallax;
 
-internal sealed unsafe class Plane : Object3D
+internal sealed unsafe class Plane : RenderObject
 {
     public Plane(GL gl, float planeX = 1.0f, float planeY = 1.0f, float planeZ = 1.0f) : base(gl)
     {

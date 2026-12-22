@@ -7,7 +7,7 @@ using Silk.NET.OpenGL;
 
 namespace Parallax;
 
-internal sealed unsafe class Sphere : Object3D
+internal sealed unsafe class Sphere : RenderObject
 {
     public Sphere(GL gl, float radius = 2.0f, float resAngle = 10.0f, float resHeight = 0.5f, Vec3? color = null) : base(gl)
     {

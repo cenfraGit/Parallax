@@ -18,9 +18,9 @@ internal unsafe class Program : GlfwWindow
         program.Run();
     }
 
-    Object3D plane;
-    Object3D sphere;
-    List<Object3D> buildings;
+    RenderObject plane;
+    RenderObject sphere;
+    List<RenderObject> buildings;
 
     public Program() : base()
     {
@@ -45,7 +45,7 @@ internal unsafe class Program : GlfwWindow
             for (int z = 0; z < zbuildings; z++)
             {
                 float height = Random.Shared.NextSingle() * 10.0f;
-                Object3D building = new Box(gl, buildingWidth, height, buildingDepth);
+                RenderObject building = new Box(gl, buildingWidth, height, buildingDepth);
                 building.model = Mat4.Translation(-planeSize/2 + buildingWidth/2 + (x * spaceBetween) + spaceBetween + (x * buildingWidth),
                                                   height/2,
                                                   -planeSize/2 + buildingDepth/2 + (z * spaceBetween) + spaceBetween + (z * buildingDepth));
