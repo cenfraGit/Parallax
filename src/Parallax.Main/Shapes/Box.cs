@@ -9,7 +9,7 @@ namespace Parallax;
 
 internal sealed unsafe class Box : RenderObject
 {
-    public Box(GL gl, float lx = 1.0f, float ly = 1.0f, float lz = 1.0f) : base(gl)
+    public Box(GL gl, Camera cam, float lx = 1.0f, float ly = 1.0f, float lz = 1.0f) : base(gl, cam)
     {
         float[] vertices =
         {
@@ -80,10 +80,10 @@ internal sealed unsafe class Box : RenderObject
         vertexAmount = (uint)(vertices.Length / 9);
     }
 
-    public override void Draw(GL gl, Mat4 projection, Mat4 view)
+    public override void Draw()
     {
         gl.UseProgram(program);
-        SetRenderUniforms(gl, DefaultLocs, projection, view);
+        SetRenderUniforms(DefaultLocs, cam.projection, cam.view);
 
         gl.BindVertexArray(vao);
         gl.DrawArrays(GLEnum.Triangles, 0, (uint)vertexAmount);

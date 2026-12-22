@@ -90,7 +90,7 @@ internal unsafe abstract class GlfwWindow
     {
         screenWidth = (uint)width;
         screenHeight = (uint)height;
-        cam.perspective = Mat4.Perspective(MathF.PI / 2.0f, screenWidth / (float)screenHeight, 0.1f, 100.0f);
+        cam.projection = Mat4.Perspective(MathF.PI / 2.0f, screenWidth / (float)screenHeight, 0.1f, 100.0f);
         gl.Viewport(0, 0, (uint)width, (uint)height);
     }
 
@@ -149,5 +149,7 @@ internal unsafe abstract class GlfwWindow
             cam.position += worldUp * step;
         if (glfw.GetKey(window, Keys.ControlLeft) == (int)InputAction.Press)
             cam.position -= worldUp * step;
+
+        cam.UpdateView();
     }
 }

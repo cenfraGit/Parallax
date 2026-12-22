@@ -9,7 +9,7 @@ namespace Parallax;
 
 internal sealed unsafe class Plane : RenderObject
 {
-    public Plane(GL gl, float planeX = 1.0f, float planeY = 1.0f, float planeZ = 1.0f) : base(gl)
+    public Plane(GL gl, Camera cam, float planeX = 1.0f, float planeY = 1.0f, float planeZ = 1.0f) : base(gl, cam)
     {
         float px = planeX / 2;
         float py = planeY / 2;
@@ -43,10 +43,10 @@ internal sealed unsafe class Plane : RenderObject
         vertexAmount = (uint)(vertices.Length / 9);
     }
 
-    public override void Draw(GL gl, Mat4 projection, Mat4 view)
+    public override void Draw()
     {
         gl.UseProgram(program);
-        SetRenderUniforms(gl, DefaultLocs, projection, view);
+        SetRenderUniforms(DefaultLocs, cam.projection, cam.view);
 
         gl.BindVertexArray(vao);
         gl.Disable(EnableCap.CullFace); // so it can be seen from both sides

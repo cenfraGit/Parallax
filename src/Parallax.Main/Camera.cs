@@ -19,7 +19,8 @@ public class Camera
     public const float speedDefault = 1.0f;
     public float sensitivity = 0.1f;
 
-    public Mat4 perspective = Mat4.Identity();
+    public Mat4 view = Mat4.Identity();
+    public Mat4 projection = Mat4.Identity();
 
     public Camera()
     {
@@ -104,5 +105,14 @@ public class Camera
         float x = -MathF.Sin(yaw * MathF.PI / 180.0f) * MathF.Cos(pitch * MathF.PI / 180.0f);
 
         return new Vec3(x, y, z);
+    }
+
+    public void UpdateView()
+    {
+        Vec3 camForward = GetCameraForward();
+        Vec3 worldUp = new Vec3(0f, 1f, 0f);
+        Vec3 right = Vec3.Normalize(Vec3.Cross(camForward, worldUp));
+
+        view = Mat4.LookAt(position, position + camForward, new Vec3(0f, 1f, 0f));
     }
 }

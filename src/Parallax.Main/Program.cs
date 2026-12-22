@@ -25,8 +25,8 @@ internal unsafe class Program : GlfwWindow
     public Program() : base()
     {
         float planeSize = 10.0f;
-        plane = new Plane(gl, planeSize, planeSize, planeSize);
-        sphere = new Sphere(gl, 5, 10f, 1f, new Vec3(0.5f, 0.0f, 0.0f));
+        plane = new Plane(gl, cam, planeSize, planeSize, planeSize);
+        sphere = new Sphere(gl, cam, 5, 10f, 1f, new Vec3(0.5f, 0.0f, 0.0f));
 
         plane.model = Mat4.Translation(0, 0.0f, -0);
         sphere.model = Mat4.Translation(0, 15.0f, -3);
@@ -45,7 +45,7 @@ internal unsafe class Program : GlfwWindow
             for (int z = 0; z < zbuildings; z++)
             {
                 float height = Random.Shared.NextSingle() * 10.0f;
-                RenderObject building = new Box(gl, buildingWidth, height, buildingDepth);
+                RenderObject building = new Box(gl, cam, buildingWidth, height, buildingDepth);
                 building.model = Mat4.Translation(-planeSize/2 + buildingWidth/2 + (x * spaceBetween) + spaceBetween + (x * buildingWidth),
                                                   height/2,
                                                   -planeSize/2 + buildingDepth/2 + (z * spaceBetween) + spaceBetween + (z * buildingDepth));
@@ -60,28 +60,19 @@ internal unsafe class Program : GlfwWindow
 
         UpdateCamera();
 
-        Vec3 camForward = cam.GetCameraForward();
-        Vec3 worldUp = new Vec3(0f, 1f, 0f);
-        Vec3 right = Vec3.Normalize(Vec3.Cross(camForward, worldUp));
-
-        Mat4 view = Mat4.LookAt(cam.position, cam.position + camForward, new Vec3(0f, 1f, 0f));
-        Mat4 projection = GetPerspective();
-
         float t = (float)glfw.GetTime();
 
-        plane.Draw(gl, projection, view);
-        plane.DrawWireframe(gl, projection, view);
-        plane.DrawNormals(gl, projection, view);
+        plane.Draw();
+        plane.DrawWireframe();
+        plane.DrawNormals();
 
-        sphere.Draw(gl, projection, view);
-        sphere.DrawWireframe(gl, projection, view);
-        sphere.DrawNormals(gl, projection, view);
+        sphere.Draw();
+        sphere.DrawWireframe();
+        sphere.DrawNormals();
 
         foreach (var b in buildings)
         {
-            b.Draw(gl, projection, view);
-            // b.DrawWireframe(gl, projection, view);
-            // b.DrawNormals(gl, projection, view);
+            b.Draw();
         }
     }
 }

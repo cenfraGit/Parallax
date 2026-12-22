@@ -9,6 +9,9 @@ namespace Parallax;
 
 internal abstract unsafe class RenderObject : Object3D
 {
+    protected GL gl;
+    protected Camera cam;
+
     public uint vao;
     public uint vbo;
     public uint program;
@@ -21,8 +24,11 @@ internal abstract unsafe class RenderObject : Object3D
     public UniformLocs WireframeLocs;
     public UniformLocs NormalsLocs;
 
-    internal RenderObject(GL gl)
+    internal RenderObject(GL gl, Camera cam)
     {
+        this.gl = gl;
+        this.cam = cam;
+
         // ---------------------------------------------------- default shaders
 
         uint vertexShader = gl.CreateShader(ShaderType.VertexShader);
@@ -106,7 +112,7 @@ internal abstract unsafe class RenderObject : Object3D
         };
     }
 
-    protected unsafe void SetRenderUniforms(GL gl, UniformLocs locs, Mat4 projection, Mat4 view)
+    public unsafe void SetRenderUniforms(UniformLocs locs, Mat4 projection, Mat4 view)
     {
         gl.UniformMatrix4(locs.Projection, 1, false, projection.M);
         gl.UniformMatrix4(locs.View, 1, false, view.M);
@@ -114,12 +120,12 @@ internal abstract unsafe class RenderObject : Object3D
             gl.UniformMatrix4(locs.Model, 1, false, ptr);
     }
 
-    public abstract void Draw(GL gl, Mat4 projection, Mat4 view);
+    public abstract void Draw();
 
-    public void DrawWireframe(GL gl, Mat4 projection, Mat4 view, float lineWidth = 1f)
+    public void DrawWireframe(float lineWidth = 1f)
     {
         gl.UseProgram(programWireframe);
-        SetRenderUniforms(gl, WireframeLocs, projection, view);
+        SetRenderUniforms(WireframeLocs, cam.projection, cam.view);
 
         gl.LineWidth(lineWidth);
 
@@ -135,10 +141,10 @@ internal abstract unsafe class RenderObject : Object3D
         gl.Enable(EnableCap.DepthTest);
     }
 
-    public void DrawNormals(GL gl, Mat4 projection, Mat4 view, float lineWidth = 1f)
+    public void DrawNormals(float lineWidth = 1f)
     {
         gl.UseProgram(programNormals);
-        SetRenderUniforms(gl, NormalsLocs, projection, view);
+        SetRenderUniforms(NormalsLocs, cam.projection, cam.view);
 
         gl.LineWidth(lineWidth);
 

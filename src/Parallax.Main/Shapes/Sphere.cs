@@ -9,7 +9,7 @@ namespace Parallax;
 
 internal sealed unsafe class Sphere : RenderObject
 {
-    public Sphere(GL gl, float radius = 2.0f, float resAngle = 10.0f, float resHeight = 0.5f, Vec3? color = null) : base(gl)
+    public Sphere(GL gl, Camera cam, float radius = 2.0f, float resAngle = 10.0f, float resHeight = 0.5f, Vec3? color = null) : base(gl, cam)
     {
         List<float> sphereVertices = [];
 
@@ -101,10 +101,10 @@ internal sealed unsafe class Sphere : RenderObject
         vertexAmount = (uint)(vertices.Length / 9);
     }
 
-    public override void Draw(GL gl, Mat4 projection, Mat4 view)
+    public override void Draw()
     {
         gl.UseProgram(program);
-        SetRenderUniforms(gl, DefaultLocs, projection, view);
+        SetRenderUniforms(DefaultLocs, cam.projection, cam.view);
 
         gl.Enable(EnableCap.CullFace);
         gl.BindVertexArray(vao);
