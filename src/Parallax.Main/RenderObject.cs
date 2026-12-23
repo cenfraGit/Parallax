@@ -33,23 +33,7 @@ internal abstract unsafe class RenderObject : Object3D
 
         // ---------------------------------------------------- default shaders
 
-        uint vertexShader = gl.CreateShader(ShaderType.VertexShader);
-        string vsource = File.ReadAllText("shaders/default.vs");
-        gl.ShaderSource(vertexShader, vsource);
-        gl.CompileShader(vertexShader);
-
-        uint fragmentShader = gl.CreateShader(ShaderType.FragmentShader);
-        string fsource = File.ReadAllText("shaders/default.fs");
-        gl.ShaderSource(fragmentShader, fsource);
-        gl.CompileShader(fragmentShader);
-
-        program = gl.CreateProgram();
-        gl.AttachShader(program, vertexShader);
-        gl.AttachShader(program, fragmentShader);
-        gl.LinkProgram(program);
-
-        gl.DeleteShader(vertexShader);
-        gl.DeleteShader(fragmentShader);
+        program = ShaderUtils.CreateProgram(gl, "shaders/default.vs", null, "shaders/default.fs");
 
         DefaultLocs = new UniformLocs
         {
@@ -60,21 +44,7 @@ internal abstract unsafe class RenderObject : Object3D
 
         // ---------------------------------------------------- wireframe shader
 
-        uint vsWireframe = gl.CreateShader(ShaderType.VertexShader);
-        gl.ShaderSource(vsWireframe, File.ReadAllText("shaders/default.vs"));
-        gl.CompileShader(vsWireframe);
-
-        uint fsWireframe = gl.CreateShader(ShaderType.FragmentShader);
-        gl.ShaderSource(fsWireframe, File.ReadAllText("shaders/wireframe.fs"));
-        gl.CompileShader(fsWireframe);
-
-        programWireframe = gl.CreateProgram();
-        gl.AttachShader(programWireframe, vsWireframe);
-        gl.AttachShader(programWireframe, fsWireframe);
-        gl.LinkProgram(programWireframe);
-
-        gl.DeleteShader(vsWireframe);
-        gl.DeleteShader(fsWireframe);
+        programWireframe = ShaderUtils.CreateProgram(gl, "shaders/default.vs", null, "shaders/wireframe.fs");
 
         WireframeLocs = new UniformLocs
         {
@@ -85,26 +55,7 @@ internal abstract unsafe class RenderObject : Object3D
 
         // ---------------------------------------------------- normals shader
 
-        uint vsNormals = gl.CreateShader(ShaderType.VertexShader);
-        gl.ShaderSource(vsNormals, File.ReadAllText("shaders/normals.vs"));
-        gl.CompileShader(vsNormals);
-
-        uint gsNormals = gl.CreateShader(ShaderType.GeometryShader);
-        gl.ShaderSource(gsNormals, File.ReadAllText("shaders/normals.gs"));
-        gl.CompileShader(gsNormals);
-
-        uint fsNormals = gl.CreateShader(ShaderType.FragmentShader);
-        gl.ShaderSource(fsNormals, File.ReadAllText("shaders/normals.fs"));
-        gl.CompileShader(fsNormals);
-
-        programNormals = gl.CreateProgram();
-        gl.AttachShader(programNormals, vsNormals);
-        gl.AttachShader(programNormals, gsNormals);
-        gl.AttachShader(programNormals, fsNormals);
-        gl.LinkProgram(programNormals);
-
-        gl.DeleteShader(vsNormals);
-        gl.DeleteShader(fsNormals);
+        programNormals = ShaderUtils.CreateProgram(gl, "shaders/normals.vs", "shaders/normals.gs", "shaders/normals.fs");
 
         NormalsLocs = new UniformLocs
         {
