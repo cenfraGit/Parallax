@@ -9,63 +9,40 @@ namespace Parallax;
 
 internal abstract unsafe class RenderObject : Object3D
 {
-    protected GL gl;
-    protected Camera cam;
-
     public uint vao;
     public uint vbo;
-    public uint program;
-    public uint programWireframe;
-    public uint programNormals;
+    public uint vaoAxes;
     public uint vertexAmount;
 
-    uint vaoAxes;
+    public float[]? vertices;
 
-    public struct UniformLocs { public int Projection, View, Model; }
-    public UniformLocs DefaultLocs;
-    public UniformLocs WireframeLocs;
-    public UniformLocs NormalsLocs;
-
-    internal RenderObject(GL gl, Camera cam)
+    internal RenderObject()
     {
-        this.gl = gl;
-        this.cam = cam;
+    }
 
-        // ---------------------------------------------------- default shaders
+    public void Init(GL gl)
+    {
+        if (vertices is null)
+            throw new ArgumentException($"Tried to initialize object without vertices: {this.GetType()}");
 
-        program = ShaderUtils.CreateProgram(gl, "shaders/default.vs", null, "shaders/default.fs");
+        gl.GenVertexArrays(1, out vao);
+        gl.BindVertexArray(vao);
 
-        DefaultLocs = new UniformLocs
-        {
-            Projection = gl.GetUniformLocation(program, "uProjection"),
-            View = gl.GetUniformLocation(program, "uView"),
-            Model = gl.GetUniformLocation(program, "uModel")
-        };
+        gl.GenBuffers(1, out vbo);
+        gl.BindBuffer(BufferTargetARB.ArrayBuffer, vbo);
+        gl.BufferData(BufferTargetARB.ArrayBuffer, (uint)(sizeof(float) * vertices.Length), vertices, BufferUsageARB.StaticDraw);
 
-        // ---------------------------------------------------- wireframe shader
+        uint stride = 9 * sizeof(float);
+        gl.VertexAttribPointer(0, 3, GLEnum.Float, false, stride, (void*)0);
+        gl.VertexAttribPointer(1, 3, GLEnum.Float, false, stride, (void*)(3 * sizeof(float)));
+        gl.VertexAttribPointer(2, 3, GLEnum.Float, false, stride, (void*)(6 * sizeof(float)));
+        gl.EnableVertexAttribArray(0);
+        gl.EnableVertexAttribArray(1);
+        gl.EnableVertexAttribArray(2);
 
-        programWireframe = ShaderUtils.CreateProgram(gl, "shaders/default.vs", null, "shaders/wireframe.fs");
+        vertexAmount = (uint)(vertices.Length / 9);
 
-        WireframeLocs = new UniformLocs
-        {
-            Projection = gl.GetUniformLocation(programWireframe, "uProjection"),
-            View = gl.GetUniformLocation(programWireframe, "uView"),
-            Model = gl.GetUniformLocation(programWireframe, "uModel")
-        };
-
-        // ---------------------------------------------------- normals shader
-
-        programNormals = ShaderUtils.CreateProgram(gl, "shaders/normals.vs", "shaders/normals.gs", "shaders/normals.fs");
-
-        NormalsLocs = new UniformLocs
-        {
-            Projection = gl.GetUniformLocation(programNormals, "uProjection"),
-            View = gl.GetUniformLocation(programNormals, "uView"),
-            Model = gl.GetUniformLocation(programNormals, "uModel")
-        };
-
-        // ---------------------------------------------------- local axes
-
+        // axes
         // gl.GenVertexArrays(1, &vaoAxes);
         vaoAxes = gl.GenVertexArrays(1);
         gl.BindVertexArray(vaoAxes);
@@ -86,73 +63,10 @@ internal abstract unsafe class RenderObject : Object3D
 
         gl.BufferData(BufferTargetARB.ArrayBuffer, (uint)(sizeof(float) * axespoints.Length), axespoints, BufferUsageARB.StaticDraw);
 
-        uint stride = 6 * sizeof(float);
-        gl.VertexAttribPointer(0, 3, GLEnum.Float, false, stride, (void*)0);
-        gl.VertexAttribPointer(1, 3, GLEnum.Float, false, stride, (void*)(3 * sizeof(float)));
+        uint strideAxes = 6 * sizeof(float);
+        gl.VertexAttribPointer(0, 3, GLEnum.Float, false, strideAxes, (void*)0);
+        gl.VertexAttribPointer(1, 3, GLEnum.Float, false, strideAxes, (void*)(3 * sizeof(float)));
         gl.EnableVertexAttribArray(0);
         gl.EnableVertexAttribArray(1);
-    }
-
-    public unsafe void SetRenderUniforms(UniformLocs locs, Mat4 projection, Mat4 view)
-    {
-        gl.UniformMatrix4(locs.Projection, 1, false, projection.M);
-        gl.UniformMatrix4(locs.View, 1, false, view.M);
-        fixed (float* ptr = model.M)
-            gl.UniformMatrix4(locs.Model, 1, false, ptr);
-    }
-
-    public void Draw()
-    {
-        gl.UseProgram(program);
-        SetRenderUniforms(DefaultLocs, cam.projection, cam.view);
-
-        gl.BindVertexArray(vao);
-        gl.DrawArrays(GLEnum.Triangles, 0, (uint)vertexAmount);
-    }
-
-    public void DrawWireframe(float lineWidth = 1f)
-    {
-        gl.UseProgram(programWireframe);
-        SetRenderUniforms(WireframeLocs, cam.projection, cam.view);
-
-        gl.LineWidth(lineWidth);
-
-        gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Line);
-        gl.Disable(EnableCap.CullFace);
-        gl.Disable(EnableCap.DepthTest);
-        gl.BindVertexArray(vao);
-        gl.DrawArrays(GLEnum.Triangles, 0, (uint)vertexAmount);
-
-        // for next calls
-        gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Fill);
-        gl.Enable(EnableCap.CullFace);
-        gl.Enable(EnableCap.DepthTest);
-    }
-
-    public void DrawNormals(float lineWidth = 1f)
-    {
-        gl.UseProgram(programNormals);
-        SetRenderUniforms(NormalsLocs, cam.projection, cam.view);
-
-        gl.LineWidth(lineWidth);
-
-        gl.BindVertexArray(vao);
-        gl.DrawArrays(GLEnum.Points, 0, (uint)vertexAmount);
-    }
-
-    public void DrawAxes(float lineWidth = 1f)
-    {
-        gl.UseProgram(program);
-        SetRenderUniforms(DefaultLocs, cam.projection, cam.view);
-
-        gl.LineWidth(lineWidth);
-        gl.Disable(EnableCap.CullFace);
-        gl.Disable(EnableCap.DepthTest);
-
-        gl.BindVertexArray(vaoAxes);
-        gl.DrawArrays(GLEnum.Lines, 0, (uint)6);
-
-        gl.Enable(EnableCap.CullFace);
-        gl.Enable(EnableCap.DepthTest);
     }
 }

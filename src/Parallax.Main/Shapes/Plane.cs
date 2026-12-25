@@ -9,13 +9,13 @@ namespace Parallax;
 
 internal sealed unsafe class Plane : RenderObject
 {
-    public Plane(GL gl, Camera cam, float planeX = 1.0f, float planeY = 1.0f, float planeZ = 1.0f) : base(gl, cam)
+    public Plane(float planeX = 1.0f, float planeY = 1.0f, float planeZ = 1.0f)
     {
         float px = planeX / 2;
         float py = planeY / 2;
         float pz = planeZ / 2;
         // position, color, normal
-        float[] vertices =
+        vertices = new[]
         {
             -px, 0.0f, -pz,   1.0f, 1.0f, 1.0f,   0.0f, 1.0f, 0.0f,
             -px, 0.0f, pz,    0.0f, 1.0f, 1.0f,   0.0f, 1.0f, 0.0f,
@@ -24,22 +24,5 @@ internal sealed unsafe class Plane : RenderObject
              px, 0.0f, pz,    0.0f, 1.0f, 1.0f,   0.0f, 1.0f, 0.0f,
              px, 0.0f, -pz,   1.0f, 1.0f, 1.0f,   0.0f, 1.0f, 0.0f,
         };
-
-        gl.GenVertexArrays(1, out vao);
-        gl.BindVertexArray(vao);
-
-        gl.GenBuffers(1, out vbo);
-        gl.BindBuffer(BufferTargetARB.ArrayBuffer, vbo);
-        gl.BufferData(BufferTargetARB.ArrayBuffer, (uint)(sizeof(float) * vertices.Length), vertices, BufferUsageARB.StaticDraw);
-
-        uint stride = 9 * sizeof(float);
-        gl.VertexAttribPointer(0, 3, GLEnum.Float, false, stride, (void*)0);
-        gl.VertexAttribPointer(1, 3, GLEnum.Float, false, stride, (void*)(3 * sizeof(float)));
-        gl.VertexAttribPointer(2, 3, GLEnum.Float, false, stride, (void*)(6 * sizeof(float)));
-        gl.EnableVertexAttribArray(0);
-        gl.EnableVertexAttribArray(1);
-        gl.EnableVertexAttribArray(2);
-
-        vertexAmount = (uint)(vertices.Length / 9);
     }
 }

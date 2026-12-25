@@ -9,7 +9,7 @@ namespace Parallax;
 
 internal sealed unsafe class Sphere : RenderObject
 {
-    public Sphere(GL gl, Camera cam, float radius = 2.0f, float resAngle = 10.0f, float resHeight = 0.5f, Vec3? color = null) : base(gl, cam)
+    public Sphere(float radius = 2.0f, float resAngle = 10.0f, float resHeight = 0.5f, Vec3? color = null)
     {
         List<float> sphereVertices = [];
 
@@ -81,23 +81,6 @@ internal sealed unsafe class Sphere : RenderObject
                 // you know these ho came to see me ball!
             }
 
-        float[] vertices = sphereVertices.ToArray();
-
-        gl.GenVertexArrays(1, out vao);
-        gl.BindVertexArray(vao);
-
-        gl.GenBuffers(1, out vbo);
-        gl.BindBuffer(BufferTargetARB.ArrayBuffer, vbo);
-        gl.BufferData(BufferTargetARB.ArrayBuffer, (uint)(sizeof(float) * vertices.Length), vertices, BufferUsageARB.StaticDraw);
-
-        uint stride = 9 * sizeof(float);
-        gl.VertexAttribPointer(0, 3, GLEnum.Float, false, stride, (void*)0);
-        gl.VertexAttribPointer(1, 3, GLEnum.Float, false, stride, (void*)(3 * sizeof(float)));
-        gl.VertexAttribPointer(2, 3, GLEnum.Float, false, stride, (void*)(6 * sizeof(float)));
-        gl.EnableVertexAttribArray(0);
-        gl.EnableVertexAttribArray(1);
-        gl.EnableVertexAttribArray(2);
-
-        vertexAmount = (uint)(vertices.Length / 9);
+        vertices = sphereVertices.ToArray();
     }
 }

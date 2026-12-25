@@ -18,40 +18,52 @@ internal unsafe class Program : GlfwWindow
         program.Run();
     }
 
-    RenderObject plane;
+    // RenderObject plane;
+    // RenderObject sphere;
+    // List<RenderObject> buildings;
+
+    Scene scene;
+    RenderObject box;
     RenderObject sphere;
-    List<RenderObject> buildings;
 
     public Program() : base()
     {
-        float planeSize = 10.0f;
-        plane = new Plane(gl, cam, planeSize, planeSize, planeSize);
-        sphere = new Sphere(gl, cam, 5, 10f, 1f, new Vec3(0.5f, 0.0f, 0.0f));
+        // float planeSize = 10.0f;
+        // plane = new Plane(gl, cam, planeSize, planeSize, planeSize);
+        // sphere = new Sphere(gl, cam, 5, 10f, 1f, new Vec3(0.5f, 0.0f, 0.0f));
 
-        plane.model = Mat4.Translation(0, 0.0f, -0);
-        sphere.model = Mat4.Translation(0, 15.0f, -3);
+        // plane.model = Mat4.Translation(0, 0.0f, -0);
+        // sphere.model = Mat4.Translation(0, 15.0f, -3);
 
-        float xbuildings = 14;
-        float zbuildings = 14;
+        // float xbuildings = 14;
+        // float zbuildings = 14;
 
-        float spaceBetween = 0.2f;
+        // float spaceBetween = 0.2f;
 
-        float buildingWidth = (planeSize - spaceBetween - (xbuildings * spaceBetween)) / xbuildings;
-        float buildingDepth = (planeSize - spaceBetween - (zbuildings * spaceBetween)) / zbuildings;
+        // float buildingWidth = (planeSize - spaceBetween - (xbuildings * spaceBetween)) / xbuildings;
+        // float buildingDepth = (planeSize - spaceBetween - (zbuildings * spaceBetween)) / zbuildings;
 
-        buildings = [];
-        for (int x = 0; x < xbuildings; x++)
-        {
-            for (int z = 0; z < zbuildings; z++)
-            {
-                float height = Random.Shared.NextSingle() * 10.0f;
-                RenderObject building = new Box(gl, cam, buildingWidth, height, buildingDepth);
-                building.model = Mat4.Translation(-planeSize/2 + buildingWidth/2 + (x * spaceBetween) + spaceBetween + (x * buildingWidth),
-                                                  height/2,
-                                                  -planeSize/2 + buildingDepth/2 + (z * spaceBetween) + spaceBetween + (z * buildingDepth));
-                buildings.Add(building);
-            }
-        }
+        // buildings = [];
+        // for (int x = 0; x < xbuildings; x++)
+        // {
+        //     for (int z = 0; z < zbuildings; z++)
+        //     {
+        //         float height = Random.Shared.NextSingle() * 10.0f;
+        //         RenderObject building = new Box(gl, cam, buildingWidth, height, buildingDepth);
+        //         building.model = Mat4.Translation(-planeSize/2 + buildingWidth/2 + (x * spaceBetween) + spaceBetween + (x * buildingWidth),
+        //                                           height/2,
+        //                                           -planeSize/2 + buildingDepth/2 + (z * spaceBetween) + spaceBetween + (z * buildingDepth));
+        //         buildings.Add(building);
+        //     }
+        // }
+
+        scene = new Scene(gl, cam);
+
+        box = new Box(1, 1, 1);
+        sphere = new Sphere(1f);
+
+        scene.Add(box);
+        scene.Add(sphere);
     }
 
     public override void UpdateFrame()
@@ -61,19 +73,9 @@ internal unsafe class Program : GlfwWindow
         UpdateCamera();
 
         float t = (float)glfw.GetTime();
+        box.model = Mat4.RotationY(t * 0.6f);
+        sphere.model = Mat4.Translation(0f, 3.0f, 0f) * Mat4.RotationY(t * 0.6f);;
 
-        plane.Draw();
-        plane.DrawWireframe();
-        plane.DrawNormals();
-
-        sphere.Draw();
-        sphere.DrawWireframe();
-        sphere.DrawNormals();
-        sphere.DrawAxes();
-
-        foreach (var b in buildings)
-        {
-            b.Draw();
-        }
+        scene.Draw();
     }
 }
