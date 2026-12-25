@@ -16,7 +16,7 @@ internal unsafe class Scene
     private Camera cam;
     public List<RenderObject> RenderObjects = [];
 
-    public uint program;
+    public uint programDefault;
     public uint programWireframe;
     public uint programNormals;
 
@@ -24,7 +24,7 @@ internal unsafe class Scene
     public UniformLocs DefaultLocs;
     public UniformLocs WireframeLocs;
     public UniformLocs NormalsLocs;
-    public int lightingLoc;
+    public int enableLightingLoc;
 
     public Scene(GL gl, Camera cam)
     {
@@ -33,16 +33,16 @@ internal unsafe class Scene
 
         // ---------------------------------------------------- default shaders
 
-        this.program = ShaderUtils.CreateProgram(gl, "shaders/default.vs", null, "shaders/default.fs");
+        this.programDefault = ShaderUtils.CreateProgram(gl, "shaders/default.vs", null, "shaders/default.fs");
 
         this.DefaultLocs = new UniformLocs
         {
-            Projection = gl.GetUniformLocation(program, "uProjection"),
-            View = gl.GetUniformLocation(program, "uView"),
-            Model = gl.GetUniformLocation(program, "uModel")
+            Projection = gl.GetUniformLocation(programDefault, "uProjection"),
+            View = gl.GetUniformLocation(programDefault, "uView"),
+            Model = gl.GetUniformLocation(programDefault, "uModel")
         };
 
-        this.lightingLoc = gl.GetUniformLocation(program, "uLighting");
+        this.enableLightingLoc = gl.GetUniformLocation(programDefault, "uEnableLighting");
 
         // ---------------------------------------------------- wireframe shader
 
@@ -80,9 +80,9 @@ internal unsafe class Scene
 
     private void DrawRegular(RenderObject renderObject)
     {
-        gl.UseProgram(program);
+        gl.UseProgram(programDefault);
         SetRenderUniforms(renderObject, DefaultLocs, cam.projection, cam.view);
-        gl.Uniform1(lightingLoc, 1);
+        gl.Uniform1(enableLightingLoc, 1);
 
         gl.BindVertexArray(renderObject.vao);
         gl.DrawArrays(GLEnum.Triangles, 0, (uint)renderObject.vertexAmount);
@@ -118,12 +118,12 @@ internal unsafe class Scene
         gl.DrawArrays(GLEnum.Points, 0, (uint)renderObject.vertexAmount);
     }
 
-    public void DrawAxes(RenderObject renderObject, float lineWidth = 1f)
+    private void DrawAxes(RenderObject renderObject, float lineWidth = 1f)
     {
-        gl.UseProgram(program);
+        gl.UseProgram(programDefault);
         SetRenderUniforms(renderObject, DefaultLocs, cam.projection, cam.view);
 
-        gl.Uniform1(lightingLoc, 0);
+        gl.Uniform1(enableLightingLoc, 0);
 
         gl.LineWidth(lineWidth);
         gl.Disable(EnableCap.CullFace);
