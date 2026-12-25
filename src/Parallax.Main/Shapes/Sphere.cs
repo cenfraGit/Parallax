@@ -100,14 +100,4 @@ internal sealed unsafe class Sphere : RenderObject
 
         vertexAmount = (uint)(vertices.Length / 9);
     }
-
-    public override void Draw()
-    {
-        gl.UseProgram(program);
-        SetRenderUniforms(DefaultLocs, cam.projection, cam.view);
-
-        gl.Enable(EnableCap.CullFace);
-        gl.BindVertexArray(vao);
-        gl.DrawArrays(GLEnum.Triangles, 0, (uint)vertexAmount);
-    }
 }

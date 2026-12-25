@@ -101,7 +101,14 @@ internal abstract unsafe class RenderObject : Object3D
             gl.UniformMatrix4(locs.Model, 1, false, ptr);
     }
 
-    public abstract void Draw();
+    public void Draw()
+    {
+        gl.UseProgram(program);
+        SetRenderUniforms(DefaultLocs, cam.projection, cam.view);
+
+        gl.BindVertexArray(vao);
+        gl.DrawArrays(GLEnum.Triangles, 0, (uint)vertexAmount);
+    }
 
     public void DrawWireframe(float lineWidth = 1f)
     {

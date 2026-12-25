@@ -42,17 +42,4 @@ internal sealed unsafe class Plane : RenderObject
 
         vertexAmount = (uint)(vertices.Length / 9);
     }
-
-    public override void Draw()
-    {
-        gl.UseProgram(program);
-        SetRenderUniforms(DefaultLocs, cam.projection, cam.view);
-
-        gl.BindVertexArray(vao);
-        gl.Disable(EnableCap.CullFace); // so it can be seen from both sides
-        gl.DrawArrays(GLEnum.Triangles, 0, (uint)vertexAmount);
-
-        // restore for other objects
-        gl.Enable(EnableCap.CullFace);
-    }
 }
