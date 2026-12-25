@@ -16,6 +16,9 @@ internal unsafe class Scene
     private Camera cam;
     public List<RenderObject> RenderObjects = [];
 
+    public Vec3 lightPosition = new Vec3(10.0f, 10.0f, 10.0f);
+    public Vec3 lightColor = new Vec3(1.0f, 1.0f, 1.0f);
+
     public uint programDefault;
     public uint programWireframe;
     public uint programNormals;
@@ -24,7 +27,11 @@ internal unsafe class Scene
     public UniformLocs DefaultLocs;
     public UniformLocs WireframeLocs;
     public UniformLocs NormalsLocs;
+
     public int enableLightingLoc;
+    public int lightPosLoc;
+    public int lightColLoc;
+    public int camPosLoc;
 
     public Scene(GL gl, Camera cam)
     {
@@ -43,6 +50,9 @@ internal unsafe class Scene
         };
 
         this.enableLightingLoc = gl.GetUniformLocation(programDefault, "uEnableLighting");
+        this.lightPosLoc = gl.GetUniformLocation(programDefault, "uLightPos");
+        this.lightColLoc = gl.GetUniformLocation(programDefault, "uLightCol");
+        this.camPosLoc = gl.GetUniformLocation(programDefault, "uCamPos");
 
         // ---------------------------------------------------- wireframe shader
 
@@ -76,6 +86,13 @@ internal unsafe class Scene
         gl.UniformMatrix4(locs.View, 1, false, view.M);
         fixed (float* ptr = renderObject.model.M)
             gl.UniformMatrix4(locs.Model, 1, false, ptr);
+
+        // light positions
+        gl.Uniform3(lightPosLoc, lightPosition.X, lightPosition.Y, lightPosition.Z);
+        gl.Uniform3(lightColLoc, lightColor.X, lightColor.Y, lightColor.Z);
+
+        // cam position
+        gl.Uniform3(camPosLoc, cam.position.X, cam.position.Y, cam.position.Z);
     }
 
     private void DrawRegular(RenderObject renderObject)
