@@ -1,0 +1,152 @@
+// --------------------------------------------------------------------------------
+// Scene.cs
+
+// the scene will hold a list of objects to draw, plus data used by
+// shaders (like cam pos and light positions)
+// --------------------------------------------------------------------------------
+
+using System;
+using Silk.NET.OpenGL;
+
+namespace Parallax;
+
+internal unsafe class Scene
+{
+    private GL gl;
+    private Camera cam;
+    public List<RenderObject> RenderObjects = [];
+
+    public uint program;
+    public uint programWireframe;
+    public uint programNormals;
+
+    public struct UniformLocs { public int Projection, View, Model; }
+    public UniformLocs DefaultLocs;
+    public UniformLocs WireframeLocs;
+    public UniformLocs NormalsLocs;
+    public int lightingLoc;
+
+    public Scene(GL gl, Camera cam)
+    {
+        this.gl = gl;
+        this.cam = cam;
+
+        // ---------------------------------------------------- default shaders
+
+        this.program = ShaderUtils.CreateProgram(gl, "shaders/default.vs", null, "shaders/default.fs");
+
+        this.DefaultLocs = new UniformLocs
+        {
+            Projection = gl.GetUniformLocation(program, "uProjection"),
+            View = gl.GetUniformLocation(program, "uView"),
+            Model = gl.GetUniformLocation(program, "uModel")
+        };
+
+        this.lightingLoc = gl.GetUniformLocation(program, "uLighting");
+
+        // ---------------------------------------------------- wireframe shader
+
+        this.programWireframe = ShaderUtils.CreateProgram(gl, "shaders/default.vs", null, "shaders/wireframe.fs");
+
+        this.WireframeLocs = new UniformLocs
+        {
+            Projection = gl.GetUniformLocation(programWireframe, "uProjection"),
+            View = gl.GetUniformLocation(programWireframe, "uView"),
+            Model = gl.GetUniformLocation(programWireframe, "uModel")
+        };
+
+        // ---------------------------------------------------- normals shader
+
+        this.programNormals = ShaderUtils.CreateProgram(gl, "shaders/normals.vs", "shaders/normals.gs", "shaders/normals.fs");
+
+        this.NormalsLocs = new UniformLocs
+        {
+            Projection = gl.GetUniformLocation(programNormals, "uProjection"),
+            View = gl.GetUniformLocation(programNormals, "uView"),
+            Model = gl.GetUniformLocation(programNormals, "uModel")
+        };
+    }
+
+    public unsafe void SetRenderUniforms(RenderObject renderObject,
+                                         UniformLocs locs,
+                                         Mat4 projection,
+                                         Mat4 view)
+    {
+        gl.UniformMatrix4(locs.Projection, 1, false, projection.M);
+        gl.UniformMatrix4(locs.View, 1, false, view.M);
+        fixed (float* ptr = renderObject.model.M)
+            gl.UniformMatrix4(locs.Model, 1, false, ptr);
+    }
+
+    private void DrawRegular(RenderObject renderObject)
+    {
+        gl.UseProgram(program);
+        SetRenderUniforms(renderObject, DefaultLocs, cam.projection, cam.view);
+        gl.Uniform1(lightingLoc, 1);
+
+        gl.BindVertexArray(renderObject.vao);
+        gl.DrawArrays(GLEnum.Triangles, 0, (uint)renderObject.vertexAmount);
+    }
+
+    private void DrawWireframe(RenderObject renderObject, float lineWidth = 1f)
+    {
+        gl.UseProgram(programWireframe);
+        SetRenderUniforms(renderObject, WireframeLocs, cam.projection, cam.view);
+
+        gl.LineWidth(lineWidth);
+
+        gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Line);
+        gl.Disable(EnableCap.CullFace);
+        gl.Disable(EnableCap.DepthTest);
+        gl.BindVertexArray(renderObject.vao);
+        gl.DrawArrays(GLEnum.Triangles, 0, (uint)renderObject.vertexAmount);
+
+        // for next calls
+        gl.PolygonMode(GLEnum.FrontAndBack, GLEnum.Fill);
+        gl.Enable(EnableCap.CullFace);
+        gl.Enable(EnableCap.DepthTest);
+    }
+
+    private void DrawNormals(RenderObject renderObject, float lineWidth = 1f)
+    {
+        gl.UseProgram(programNormals);
+        SetRenderUniforms(renderObject, NormalsLocs, cam.projection, cam.view);
+
+        gl.LineWidth(lineWidth);
+
+        gl.BindVertexArray(renderObject.vao);
+        gl.DrawArrays(GLEnum.Points, 0, (uint)renderObject.vertexAmount);
+    }
+
+    public void DrawAxes(RenderObject renderObject, float lineWidth = 1f)
+    {
+        gl.UseProgram(program);
+        SetRenderUniforms(renderObject, DefaultLocs, cam.projection, cam.view);
+
+        gl.Uniform1(lightingLoc, 0);
+
+        gl.LineWidth(lineWidth);
+        gl.Disable(EnableCap.CullFace);
+        gl.Disable(EnableCap.DepthTest);
+
+        gl.BindVertexArray(renderObject.vaoAxes);
+        gl.DrawArrays(GLEnum.Lines, 0, (uint)6);
+
+        gl.Enable(EnableCap.CullFace);
+        gl.Enable(EnableCap.DepthTest);
+    }
+
+    public void Add(RenderObject renderObject)
+    {
+        renderObject.Init(gl);
+        this.RenderObjects.Add(renderObject);
+    }
+
+    public void Draw()
+    {
+        foreach (RenderObject renderObject in RenderObjects)
+        {
+            DrawRegular(renderObject);
+        }
+    }
+}
