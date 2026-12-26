@@ -62,20 +62,20 @@ internal unsafe class Program : GlfwWindow
         box = new Box(1, 1, 1);
         sphere = new Sphere(1f, 10f, 0.1f, new Vec3(0.5f, 0.0f, 0.0f));
 
-        // scene.Add(box);
+        scene.Add(box);
         scene.Add(sphere);
 
     }
 
-    public override void UpdateFrame()
+    public override void UpdateFrame(float t)
     {
         gl.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
 
         UpdateCamera();
 
-        float t = (float)glfw.GetTime();
-        // box.model = Mat4.RotationY(t * 0.6f);
-        sphere.model = Mat4.Translation(0f, 0.0f, -2.0f) * Mat4.RotationY(t * 0.6f);;
+        // float a = (float)glfw.GetTime();
+        box.model = Mat4.Translation(MathF.Cos(t), 1.0f, -2.0f) * Mat4.RotationY(t * 0.6f);
+        sphere.model = Mat4.Translation(MathF.Cos(t), 0.0f, -2.0f) * Mat4.RotationY(t * 0.6f);;
 
         scene.Draw();
     }

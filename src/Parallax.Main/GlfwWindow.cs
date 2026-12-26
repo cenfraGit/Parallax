@@ -5,6 +5,7 @@
 
 using System;
 using System.IO;
+using System.Diagnostics;
 using Silk.NET.GLFW;
 using Silk.NET.OpenGL;
 using StbImageWriteSharp;
@@ -57,7 +58,8 @@ internal unsafe abstract class GlfwWindow
             }
             else if (key == Keys.C && action == InputAction.Press)
             {
-                FramebufferThing();
+                //FramebufferThing();
+                RecordVideo();
             }
         });
 
@@ -94,7 +96,7 @@ internal unsafe abstract class GlfwWindow
         gl.BindFramebuffer(FramebufferTarget.Framebuffer, 0);
     }
 
-    public abstract void UpdateFrame();
+    public abstract void UpdateFrame(float t);
 
     public void Run()
     {
@@ -109,7 +111,7 @@ internal unsafe abstract class GlfwWindow
         while (!glfw.WindowShouldClose(window))
         {
             glfw.PollEvents();
-            UpdateFrame();
+            UpdateFrame((float)glfw.GetTime());
             glfw.SwapBuffers(window);
         }
 
@@ -190,39 +192,65 @@ internal unsafe abstract class GlfwWindow
         cam.UpdateView();
     }
 
-    private unsafe void FramebufferThing()
+    private void RenderToFbo(float t)
     {
-        // save original data for viewport
-        glfw.GetFramebufferSize(window, out int ogwidth, out int ogheight);
-
         gl.BindFramebuffer(FramebufferTarget.Framebuffer, fbo);
         gl.Viewport(0, 0, (uint)offW, (uint)offH);
 
         gl.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
 
         cam.projection = Mat4.Perspective(MathF.PI / 2.0f, offW / (float)offH, 0.1f, 100.0f);
-        UpdateFrame();
+        UpdateFrame(t);
+    }
 
-        byte[] pixels = new byte[offW * offH * 4];
+    private unsafe void ReadInto(byte[] pixels)
+    {
         fixed (byte* p = pixels)
             gl.ReadPixels(0, 0, (uint)offW, (uint)offH,
                           PixelFormat.Rgba, PixelType.UnsignedByte, p);
+    }
 
-        int rowSize = (int)offW * 4;
-        byte[] flipped = new byte[pixels.Length];
-        for (int y = 0; y < (int)offH; y++)
+    private unsafe void RecordVideo()
+    {
+        // save original data for viewport
+        glfw.GetFramebufferSize(window, out int ogwidth, out int ogheight);
+
+        var psi = new ProcessStartInfo(
+            "ffmpeg",
+            $"-y -f rawvideo -pix_fmt rgba -s {offW}x{offH} -r 60 -i - " +
+            "-vf vflip -c:v libx264 -crf 18 -pix_fmt yuv420p out.mp4") { RedirectStandardInput = true };
+
+        using var ffmpeg = Process.Start(psi);
+        var stdin = ffmpeg!.StandardInput.BaseStream;
+        byte[] pixels = new byte[offW * offH * 4];
+
+        float fps = 60;
+        float seconds = 10;
+
+        for (int frame = 0; frame < fps * seconds; frame++)
         {
-            Array.Copy(pixels, y * rowSize,
-                       flipped, ((int)offH - 1 - y) * rowSize,
-                       rowSize);
+            RenderToFbo(frame / fps);
+            ReadInto(pixels);
+            stdin.Write(pixels);
         }
 
-        using Stream stream = File.Create("screenshot.png");
-        new ImageWriter().WritePng(flipped, (int)offW, (int)offH,
-                                   ColorComponents.RedGreenBlueAlpha, stream);
+        stdin.Close();
+        ffmpeg.WaitForExit();
+        Console.WriteLine("video done");
 
-        Console.WriteLine($"saved to {Path.GetFullPath("screenshot.png")}");
+        // restore
+        gl.BindFramebuffer(FramebufferTarget.Framebuffer, 0);
+        OnFramebufferSize(null, ogwidth, ogheight);
+    }
 
+    private unsafe void FramebufferThing()
+    {
+        // save original data for viewport
+        glfw.GetFramebufferSize(window, out int ogwidth, out int ogheight);
+
+        byte[] pixels = new byte[offW * offH * 4];
+        RenderToFbo(0);
+        ReadInto(pixels);
 
         // restore
         gl.BindFramebuffer(FramebufferTarget.Framebuffer, 0);
