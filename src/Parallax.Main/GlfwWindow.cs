@@ -7,6 +7,7 @@ using System;
 using System.IO;
 using Silk.NET.GLFW;
 using Silk.NET.OpenGL;
+using StbImageWriteSharp;
 
 namespace Parallax;
 
@@ -25,6 +26,10 @@ internal unsafe abstract class GlfwWindow
     double lastTime;
 
     protected Camera cam = new();
+
+    const uint offW = 3840;
+    const uint offH = 2160;
+    uint fbo;
 
     public GlfwWindow()
     {
@@ -50,11 +55,43 @@ internal unsafe abstract class GlfwWindow
             {
                 ToggleMouseCapture(window);
             }
+            else if (key == Keys.C && action == InputAction.Press)
+            {
+                FramebufferThing();
+            }
         });
 
         // set initial viewport
         glfw.GetFramebufferSize(window, out int width, out int height);
         OnFramebufferSize(null, width, height);
+
+        // offscreen buffer
+        fbo = gl.GenFramebuffer();
+        gl.BindFramebuffer(FramebufferTarget.Framebuffer, fbo);
+
+        uint color = gl.GenRenderbuffer();
+        gl.BindRenderbuffer(RenderbufferTarget.Renderbuffer, color);
+        gl.RenderbufferStorage(RenderbufferTarget.Renderbuffer, InternalFormat.Rgba8, offW, offH);
+        gl.FramebufferRenderbuffer(FramebufferTarget.Framebuffer,
+                                   FramebufferAttachment.ColorAttachment0,
+                                   RenderbufferTarget.Renderbuffer,
+                                   color);
+
+        uint depth = gl.GenRenderbuffer();
+        gl.BindRenderbuffer(RenderbufferTarget.Renderbuffer, depth);
+        gl.RenderbufferStorage(RenderbufferTarget.Renderbuffer,
+                               InternalFormat.DepthComponent24,
+                               offW,
+                               offH);
+        gl.FramebufferRenderbuffer(FramebufferTarget.Framebuffer,
+                                   FramebufferAttachment.DepthAttachment,
+                                   RenderbufferTarget.Renderbuffer,
+                                   depth);
+
+        if (gl.CheckFramebufferStatus(FramebufferTarget.Framebuffer) != GLEnum.FramebufferComplete)
+            Console.WriteLine("fbo incomplete");
+
+        gl.BindFramebuffer(FramebufferTarget.Framebuffer, 0);
     }
 
     public abstract void UpdateFrame();
@@ -151,5 +188,44 @@ internal unsafe abstract class GlfwWindow
             cam.position -= worldUp * step;
 
         cam.UpdateView();
+    }
+
+    private unsafe void FramebufferThing()
+    {
+        // save original data for viewport
+        glfw.GetFramebufferSize(window, out int ogwidth, out int ogheight);
+
+        gl.BindFramebuffer(FramebufferTarget.Framebuffer, fbo);
+        gl.Viewport(0, 0, (uint)offW, (uint)offH);
+
+        gl.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
+
+        cam.projection = Mat4.Perspective(MathF.PI / 2.0f, offW / (float)offH, 0.1f, 100.0f);
+        UpdateFrame();
+
+        byte[] pixels = new byte[offW * offH * 4];
+        fixed (byte* p = pixels)
+            gl.ReadPixels(0, 0, (uint)offW, (uint)offH,
+                          PixelFormat.Rgba, PixelType.UnsignedByte, p);
+
+        int rowSize = (int)offW * 4;
+        byte[] flipped = new byte[pixels.Length];
+        for (int y = 0; y < (int)offH; y++)
+        {
+            Array.Copy(pixels, y * rowSize,
+                       flipped, ((int)offH - 1 - y) * rowSize,
+                       rowSize);
+        }
+
+        using Stream stream = File.Create("screenshot.png");
+        new ImageWriter().WritePng(flipped, (int)offW, (int)offH,
+                                   ColorComponents.RedGreenBlueAlpha, stream);
+
+        Console.WriteLine($"saved to {Path.GetFullPath("screenshot.png")}");
+
+
+        // restore
+        gl.BindFramebuffer(FramebufferTarget.Framebuffer, 0);
+        OnFramebufferSize(null, ogwidth, ogheight);
     }
 }
