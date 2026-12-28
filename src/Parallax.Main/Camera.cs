@@ -16,7 +16,7 @@ public class Camera
     public float pitch = 0.0f;
 
     public const float speedMultiplier = 2.0f;
-    public const float speedDefault = 1.0f;
+    public const float speedDefault = 10.0f;
     public float sensitivity = 0.1f;
 
     public Mat4 view = Mat4.Identity();

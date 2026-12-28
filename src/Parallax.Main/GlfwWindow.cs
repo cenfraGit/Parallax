@@ -20,6 +20,8 @@ internal unsafe abstract class GlfwWindow
 
     protected uint screenWidth;
     protected uint screenHeight;
+    protected float near = 0.1f;
+    protected float far = 10000.0f;
 
     double lastX = 0.0f;
     double lastY = 0.0f;
@@ -129,7 +131,7 @@ internal unsafe abstract class GlfwWindow
     {
         screenWidth = (uint)width;
         screenHeight = (uint)height;
-        cam.projection = Mat4.Perspective(MathF.PI / 2.0f, screenWidth / (float)screenHeight, 0.1f, 100.0f);
+        cam.projection = Mat4.Perspective(MathF.PI / 2.0f, screenWidth / (float)screenHeight, near, far);
         gl.Viewport(0, 0, (uint)width, (uint)height);
     }
 
@@ -199,7 +201,7 @@ internal unsafe abstract class GlfwWindow
 
         gl.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
 
-        cam.projection = Mat4.Perspective(MathF.PI / 2.0f, offW / (float)offH, 0.1f, 100.0f);
+        cam.projection = Mat4.Perspective(MathF.PI / 2.0f, offW / (float)offH, near, far);
         UpdateFrame(t);
     }
 
@@ -229,6 +231,7 @@ internal unsafe abstract class GlfwWindow
 
         for (int frame = 0; frame < fps * seconds; frame++)
         {
+            gl.ClearColor(0.0f, (frame / (fps*seconds)), 0.3f, 1.0f);
             RenderToFbo(frame / fps);
             ReadInto(pixels);
             stdin.Write(pixels);
