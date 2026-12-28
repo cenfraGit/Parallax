@@ -63,6 +63,11 @@ internal unsafe abstract class GlfwWindow
                 //FramebufferThing();
                 RecordVideo();
             }
+            else if (key == Keys.T && action == InputAction.Press)
+            {
+                // reset time
+                glfw.SetTime(0);
+            }
         });
 
         // set initial viewport
