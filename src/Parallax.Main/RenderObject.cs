@@ -16,6 +16,8 @@ internal abstract unsafe class RenderObject : Object3D
 
     public float[]? vertices;
 
+    public Dictionary<float, Vec3> positions = [];
+
     internal RenderObject()
     {
     }
@@ -68,5 +70,22 @@ internal abstract unsafe class RenderObject : Object3D
         gl.VertexAttribPointer(1, 3, GLEnum.Float, false, strideAxes, (void*)(3 * sizeof(float)));
         gl.EnableVertexAttribArray(0);
         gl.EnableVertexAttribArray(1);
+    }
+
+    public virtual void AddPosition(float t, Vec3 position)
+    {
+        positions.Add(t, position);
+    }
+
+    // at time, will update the object attributes by using defining functions for attribute
+    public void UpdateAt(float t)
+    {
+        Console.WriteLine($"current time is {t}");
+
+        foreach (var p in positions)
+        {
+            if (t > p.Key)
+                this.model = Mat4.Translation(p.Value.X, p.Value.Y, p.Value.Z);
+        }
     }
 }

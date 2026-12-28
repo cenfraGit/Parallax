@@ -65,6 +65,10 @@ internal unsafe class Program : GlfwWindow
         scene.Add(box);
         scene.Add(sphere);
 
+        box.AddPosition(0.0f, new Vec3(0.0f, 0.0f, 0.0f));
+        box.AddPosition(2.0f, new Vec3(1.0f, 0.0f, 0.0f));
+        box.AddPosition(4.0f, new Vec3(2.0f, 0.0f, 0.0f));
+        box.AddPosition(6.0f, new Vec3(3.0f, 0.0f, 0.0f));
     }
 
     public override void UpdateFrame(float t)
@@ -77,6 +81,7 @@ internal unsafe class Program : GlfwWindow
         box.model = Mat4.Translation(MathF.Cos(t), 1.0f, -2.0f) * Mat4.RotationY(t * 0.6f);
         sphere.model = Mat4.Translation(MathF.Cos(t), 0.0f, -2.0f) * Mat4.RotationY(t * 0.6f);;
 
+        scene.UpdateObjects(t);
         scene.Draw();
     }
 }

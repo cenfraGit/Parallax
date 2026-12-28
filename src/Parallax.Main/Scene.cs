@@ -159,6 +159,14 @@ internal unsafe class Scene
         this.RenderObjects.Add(renderObject);
     }
 
+    public void UpdateObjects(float t)
+    {
+        foreach (var obj in this.RenderObjects)
+        {
+            obj.UpdateAt(t);
+        }
+    }
+
     public void Draw()
     {
         foreach (RenderObject renderObject in RenderObjects)
