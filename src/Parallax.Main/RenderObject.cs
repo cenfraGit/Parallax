@@ -16,7 +16,7 @@ internal abstract unsafe class RenderObject : Object3D
 
     public float[]? vertices;
 
-    public Dictionary<float, Vec3> positions = [];
+    List<KeyFrame> keyframes = [];
 
     internal RenderObject()
     {
@@ -74,18 +74,78 @@ internal abstract unsafe class RenderObject : Object3D
 
     public virtual void AddPosition(float t, Vec3 position)
     {
-        positions.Add(t, position);
+        keyframes.Add(new KeyFrame(t, position));
     }
 
-    // at time, will update the object attributes by using defining functions for attribute
     public void UpdateAt(float t)
     {
-        Console.WriteLine($"current time is {t}");
+        // Console.WriteLine($"current time is {t}");
 
-        foreach (var p in positions)
+        // we'll assume that keyframes are sorted by time, ascending.
+        // then, we'll find the keyframe above where we're at at "t".
+        // then we'll interpolate between that keyframe's position and
+        // the very next one?
+
+        // if current keyframe is at 5, and next one is at 7:
+        // let's say time is 6...
+
+        int i; // found keyframe index
+        for (i = 0; i < keyframes.Count; i++)
         {
-            if (t > p.Key)
-                this.model = Mat4.Translation(p.Value.X, p.Value.Y, p.Value.Z);
+            // if this time is greater than the keyframes time, means
+            // we found the bottom match
+            if (t < keyframes[i].Time)
+                break;
         }
+        i--; // ... found upper match?
+
+        // if no next keyframe, return.
+        // [0, 1, 2]. last is (i=2). count is 3.
+        // if next index is geq than count return?
+        if (i+1 >= keyframes.Count) return;
+
+        // keyframes in range:
+        KeyFrame k1 = keyframes[i];
+        KeyFrame k2 = keyframes[i+1];
+
+        // now interpolate linearly for X, Y and Z
+
+        // so say:
+        // keyframe1 is (t: 10, posX is 20)
+        // keyframe2 is (t: 15, posX is 25)
+
+        // then
+        // 10 -> 20
+        // 15 -> 25
+        // slope: (25-20)/(15-10) = 5/5 = 1t
+        // then for y-intersect:
+        // 1*10 + b = 20
+        // b = 20 - 10 = 10
+        // so in this example, 1t + 10
+
+        // so t is horizontal, vertical is the component value
+
+        // x component
+        float slopeX = (k2.Position.X - k1.Position.X) / (k2.Time - k1.Time);
+        float interceptVerticalX = k1.Position.X - (slopeX*k1.Time);
+        float x = slopeX * t + interceptVerticalX;
+
+        // y component
+        float slopeY = (k2.Position.Y - k1.Position.Y) / (k2.Time - k1.Time);
+        float interceptVerticalY = k1.Position.Y - (slopeY*k1.Time);
+        float y = slopeY * t + interceptVerticalY;
+
+        // z component
+        float slopeZ = (k2.Position.Z - k1.Position.Z) / (k2.Time - k1.Time);
+        float interceptVerticalZ = k1.Position.Z - (slopeZ*k1.Time);
+        float z = slopeZ * t + interceptVerticalZ;
+
+        this.model = Mat4.Translation(x, y, z);
     }
+}
+
+public struct KeyFrame(float time, Vec3 position)
+{
+    public float Time = time;
+    public Vec3 Position = position;
 }
