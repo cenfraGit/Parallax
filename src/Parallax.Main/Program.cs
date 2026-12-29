@@ -69,6 +69,12 @@ internal unsafe class Program : GlfwWindow
         box.AddKeyframe(2.0f, new Vec3(1.0f, 1.0f, 0.0f));
         box.AddKeyframe(4.0f, new Vec3(2.0f, 0.0f, 0.0f));
         box.AddKeyframe(6.0f, new Vec3(3.0f, 1.0f, 0.0f));
+
+        cam.AddKeyframe(0.0f, new Vec3(0.0f, 0.0f, 5.0f), 0, 0);
+        cam.AddKeyframe(2.0f, new Vec3(1.0f, 1.0f, 5.0f), 0, 0);
+        cam.AddKeyframe(4.0f, new Vec3(1.0f, 1.0f, 5.0f), 20, 100);
+        cam.AddKeyframe(6.0f, new Vec3(1.0f, 1.0f, 5.0f), 0, 0);
+        cam.AddKeyframe(10.0f, new Vec3(1.0f, 1.0f, 5.0f), 360, 0);
     }
 
     public override void UpdateFrame(float t)

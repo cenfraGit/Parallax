@@ -22,6 +22,8 @@ public class Camera
     public Mat4 view = Mat4.Identity();
     public Mat4 projection = Mat4.Identity();
 
+    List<CameraKeyFrame> keyframes = [];
+
     public Camera()
     {
     }
@@ -115,4 +117,44 @@ public class Camera
 
         view = Mat4.LookAt(position, position + camForward, new Vec3(0f, 1f, 0f));
     }
+
+    public virtual void AddKeyframe(float t, Vec3 position, float yaw, float pitch)
+    {
+        keyframes.Add(new CameraKeyFrame(t, position, yaw, pitch));
+    }
+
+    public void UpdateAt(float t)
+    {
+        int i; // found keyframe index
+        for (i = 0; i < keyframes.Count; i++)
+        {
+            // if this time is greater than the keyframes time, means
+            // we found the bottom match
+            if (t < keyframes[i].Time)
+                break;
+        }
+        i--; // ... found upper match?
+
+        if (i+1 >= keyframes.Count) return;
+
+        // keyframes in range:
+        CameraKeyFrame k1 = keyframes[i];
+        CameraKeyFrame k2 = keyframes[i+1];
+
+        float x = AnimationUtils.InterpolateLinear(k1.Time, k1.Position.X, k2.Time, k2.Position.X, t);
+        float y = AnimationUtils.InterpolateLinear(k1.Time, k1.Position.Y, k2.Time, k2.Position.Y, t);
+        float z = AnimationUtils.InterpolateLinear(k1.Time, k1.Position.Z, k2.Time, k2.Position.Z, t);
+
+        this.position = new Vec3(x, y, z);
+        this.yaw = AnimationUtils.InterpolateLinear(k1.Time, k1.Yaw, k2.Time, k2.Yaw, t);
+        this.pitch = AnimationUtils.InterpolateLinear(k1.Time, k1.Pitch, k2.Time, k2.Pitch, t);
+    }
+}
+
+public struct CameraKeyFrame(float time, Vec3 position, float yaw, float pitch)
+{
+    public float Time = time;
+    public Vec3 Position = position;
+    public float Yaw = yaw;
+    public float Pitch = pitch;
 }

@@ -161,6 +161,7 @@ internal unsafe class Scene
 
     public void UpdateObjects(float t)
     {
+        cam.UpdateAt(t);
         foreach (var obj in this.RenderObjects)
         {
             obj.UpdateAt(t);
