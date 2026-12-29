@@ -107,7 +107,7 @@ internal unsafe abstract class GlfwWindow
 
     public void Run()
     {
-        gl.ClearColor(0.0f, 0.0f, 0.2f, 1f);
+        gl.ClearColor(0.0f, 0.0f, 0.0f, 1f);
         gl.LineWidth(5);
         gl.PointSize(5);
         gl.Enable(EnableCap.DepthTest);
@@ -232,11 +232,10 @@ internal unsafe abstract class GlfwWindow
         byte[] pixels = new byte[offW * offH * 4];
 
         float fps = 60;
-        float seconds = 10;
+        float seconds = 15;
 
         for (int frame = 0; frame < fps * seconds; frame++)
         {
-            gl.ClearColor(0.0f, (frame / (fps*seconds)), 0.3f, 1.0f);
             RenderToFbo(frame / fps);
             ReadInto(pixels);
             stdin.Write(pixels);
