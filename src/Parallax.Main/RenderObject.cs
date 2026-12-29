@@ -72,7 +72,7 @@ internal abstract unsafe class RenderObject : Object3D
         gl.EnableVertexAttribArray(1);
     }
 
-    public virtual void AddPosition(float t, Vec3 position)
+    public virtual void AddKeyframe(float t, Vec3 position)
     {
         keyframes.Add(new KeyFrame(t, position));
     }

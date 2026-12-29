@@ -65,10 +65,10 @@ internal unsafe class Program : GlfwWindow
         scene.Add(box);
         scene.Add(sphere);
 
-        box.AddPosition(0.0f, new Vec3(0.0f, 0.0f, 0.0f));
-        box.AddPosition(2.0f, new Vec3(1.0f, 1.0f, 0.0f));
-        box.AddPosition(4.0f, new Vec3(2.0f, 0.0f, 0.0f));
-        box.AddPosition(6.0f, new Vec3(3.0f, 1.0f, 0.0f));
+        box.AddKeyframe(0.0f, new Vec3(0.0f, 0.0f, 0.0f));
+        box.AddKeyframe(2.0f, new Vec3(1.0f, 1.0f, 0.0f));
+        box.AddKeyframe(4.0f, new Vec3(2.0f, 0.0f, 0.0f));
+        box.AddKeyframe(6.0f, new Vec3(3.0f, 1.0f, 0.0f));
     }
 
     public override void UpdateFrame(float t)
