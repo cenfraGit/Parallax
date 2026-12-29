@@ -125,20 +125,9 @@ internal abstract unsafe class RenderObject : Object3D
 
         // so t is horizontal, vertical is the component value
 
-        // x component
-        float slopeX = (k2.Position.X - k1.Position.X) / (k2.Time - k1.Time);
-        float interceptVerticalX = k1.Position.X - (slopeX*k1.Time);
-        float x = slopeX * t + interceptVerticalX;
-
-        // y component
-        float slopeY = (k2.Position.Y - k1.Position.Y) / (k2.Time - k1.Time);
-        float interceptVerticalY = k1.Position.Y - (slopeY*k1.Time);
-        float y = slopeY * t + interceptVerticalY;
-
-        // z component
-        float slopeZ = (k2.Position.Z - k1.Position.Z) / (k2.Time - k1.Time);
-        float interceptVerticalZ = k1.Position.Z - (slopeZ*k1.Time);
-        float z = slopeZ * t + interceptVerticalZ;
+        float x = AnimationUtils.InterpolateLinear(k1.Time, k1.Position.X, k2.Time, k2.Position.X, t);
+        float y = AnimationUtils.InterpolateLinear(k1.Time, k1.Position.Y, k2.Time, k2.Position.Y, t);
+        float z = AnimationUtils.InterpolateLinear(k1.Time, k1.Position.Z, k2.Time, k2.Position.Z, t);
 
         this.model = Mat4.Translation(x, y, z);
     }
