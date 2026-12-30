@@ -33,6 +33,11 @@ internal unsafe class Scene
     public int lightColLoc;
     public int camPosLoc;
 
+    public bool EnableRegular = true;
+    public bool EnableWireframe = false;
+    public bool EnableNormals = false;
+    public bool EnableAxes = false;
+
     public Scene(GL gl, Camera cam)
     {
         this.gl = gl;
@@ -172,7 +177,10 @@ internal unsafe class Scene
     {
         foreach (RenderObject renderObject in RenderObjects)
         {
-            DrawRegular(renderObject);
+            if (EnableRegular) DrawRegular(renderObject);
+            if (EnableWireframe) DrawWireframe(renderObject);
+            if (EnableNormals) DrawNormals(renderObject);
+            if (EnableAxes) DrawAxes(renderObject);
         }
     }
 }

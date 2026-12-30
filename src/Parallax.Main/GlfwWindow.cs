@@ -17,6 +17,7 @@ internal unsafe abstract class GlfwWindow
     protected Glfw glfw;
     protected GL gl;
     WindowHandle* window;
+    protected Scene scene;
 
     protected uint screenWidth;
     protected uint screenHeight;
@@ -57,6 +58,22 @@ internal unsafe abstract class GlfwWindow
             if (key == Keys.Escape && action == InputAction.Press)
             {
                 ToggleMouseCapture(window);
+            }
+            else if (key == Keys.U && action == InputAction.Press)
+            {
+                scene!.EnableRegular = !scene.EnableRegular;
+            }
+            else if (key == Keys.I && action == InputAction.Press)
+            {
+                scene!.EnableWireframe = !scene.EnableWireframe;
+            }
+            else if (key == Keys.O && action == InputAction.Press)
+            {
+                scene!.EnableNormals = !scene.EnableNormals;
+            }
+            else if (key == Keys.P && action == InputAction.Press)
+            {
+                scene!.EnableAxes = !scene.EnableAxes;
             }
             else if (key == Keys.C && action == InputAction.Press)
             {

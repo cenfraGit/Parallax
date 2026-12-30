@@ -18,11 +18,9 @@ internal unsafe class Program : GlfwWindow
         program.Run();
     }
 
-    Scene scene;
-
     public Program() : base()
     {
-        scene = new Scene(gl, cam);
+        Scene scene = new Scene(gl, cam);
 
         RenderObject obj = new Wavefront("Assets/angel.obj", new Vec3(0.5f, 0.5f, 0.5f));
 
@@ -31,6 +29,8 @@ internal unsafe class Program : GlfwWindow
         cam.AddKeyframe(0.0f, new Vec3(0.0f, 30.0f, 5.0f), 0, 0);
         cam.AddKeyframe(5.0f, new Vec3(1.0f, 80.0f, 5.0f), 360, 0);
         cam.AddKeyframe(15.0f, new Vec3(1.0f, 80.0f, 5.0f), 0, 0);
+
+        this.scene = scene;
     }
 
     public override void UpdateFrame(float t)
